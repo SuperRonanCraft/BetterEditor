@@ -1,0 +1,58 @@
+{
+  "$comment": "Research example only: selected representative fields, not the complete generated schema. Descriptions are paraphrased. No runtime support is implemented.",
+  "type": "object",
+  "additionalProperties": true,
+  "x-bettersync": {
+    "format": 1,
+    "plugin": "essentialsx",
+    "schemaVersion": "2.22.0-r1",
+    "displayName": "EssentialsX"
+  },
+  "properties": {
+    "teleport-delay": {
+      "type": "number",
+      "default": 0,
+      "description": "Delay before teleportation, in seconds."
+    },
+    "teleport-safety": {
+      "type": "boolean",
+      "default": true
+    },
+    "nickname-prefix": {
+      "type": "string",
+      "default": "~"
+    },
+    "enabledSigns": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "default": null,
+      "items": {
+        "type": "string"
+      },
+      "description": "Enabled sign types. Array type requires reviewed metadata; the default is blank."
+    },
+    "sethome-multiple": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "number",
+          "default": 3
+        },
+        "vip": {
+          "type": "number",
+          "default": 5
+        },
+        "staff": {
+          "type": "number",
+          "default": 10
+        }
+      },
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Named home limits; dynamic keys require reviewed metadata."
+    }
+  }
+}

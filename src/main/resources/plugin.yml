@@ -1,0 +1,12 @@
+name: BetterEditor
+version: 0.1.0-SNAPSHOT
+main: net.minecentral.bettereditor.BetterEditorPlugin
+description: Schema-driven Minecentral editors for installed plugins.
+commands:
+  bettereditor:
+    description: Open a supported plugin editor or apply a saved configuration.
+    usage: /bettereditor <target> editor | editorsync <token>
+permissions:
+  bettereditor.*:
+    description: Access all configured BetterEditor targets.
+    default: op

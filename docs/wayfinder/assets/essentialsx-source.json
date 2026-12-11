@@ -1,0 +1,8 @@
+{
+  "tag": "2.22.0",
+  "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+  "release": "https://github.com/EssentialsX/Essentials/releases/tag/2.22.0",
+  "published": "2026-05-31T15:00:46Z",
+  "configSha256": "33802cd382512c8f1d1d4b41058f2030147c46d6f145a21104c9508a81bb3210",
+  "configPath": "Essentials/src/main/resources/config.yml"
+}

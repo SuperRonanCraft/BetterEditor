@@ -1,0 +1,25 @@
+{
+  "target": "essentialsx",
+  "targetVersion": "2.22.0",
+  "descriptorVersion": 1,
+  "commands": {
+    "open": "/bettereditor essentials editor",
+    "sync": "/bettereditor essentials editorsync {token}"
+  },
+  "activation": {
+    "kind": "suggest-command",
+    "command": "/essentials reload",
+    "restartRequiredPaths": [
+      [
+        "chat",
+        "paper-chat-events"
+      ],
+      [
+        "respawn-listener-priority"
+      ],
+      [
+        "spawn-join-listener-priority"
+      ]
+    ]
+  }
+}

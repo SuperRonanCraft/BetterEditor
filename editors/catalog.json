@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "owner": {
+    "id": "bettereditor",
+    "name": "BetterEditor",
+    "description": "Configuration editors for third-party Minecraft plugins."
+  },
+  "editors": [
+    {
+      "slug": "essentialsx",
+      "name": "EssentialsX",
+      "description": "Edit EssentialsX config.yml, including homes, teleportation and economy settings.",
+      "targetPlugin": "Essentials",
+      "configFile": "config.yml",
+      "commands": {
+        "open": "/bettereditor essentials editor",
+        "sync": "/bettereditor essentials editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/defaults.yml",
+          "source": {
+            "tag": "2.22.0",
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "release": "https://github.com/EssentialsX/Essentials/releases/tag/2.22.0",
+            "published": "2026-05-31T15:00:46Z",
+            "configSha256": "33802cd382512c8f1d1d4b41058f2030147c46d6f145a21104c9508a81bb3210",
+            "configPath": "Essentials/src/main/resources/config.yml"
+          },
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": [
+              [
+                "chat",
+                "paper-chat-events"
+              ],
+              [
+                "respawn-listener-priority"
+              ],
+              [
+                "spawn-join-listener-priority"
+              ]
+            ]
+          },
+          "overrides": {
+            "[\"sethome-multiple\"]": {
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "[\"list\"]": {
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "array",
+                  "null"
+                ]
+              }
+            },
+            "[\"spawn-on-join\"]": {
+              "type": [
+                "boolean",
+                "string",
+                "array"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "x-yamlFallback": true
+            }
+          }
+        }
+      ],
+      "permission": "bettereditor.essentials"
+    }
+  ]
+}
