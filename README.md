@@ -46,7 +46,7 @@ pnpm editor:catalogs:check
 
 Pages: `/editors/bettereditor` and `/editors/bettereditor/essentialsx`.
 
-Current Git remote retains the old BetterHooks repository name. No artifacts have been published. Before production use, publish compatible BetterSync and BetterEditor releases, rebuild/deploy Minecentral, and complete live server round-trip testing.
+Repository: https://github.com/SuperRonanCraft/BetterEditor. No artifacts have been published. Before production use, publish compatible BetterSync and BetterEditor releases, rebuild/deploy Minecentral, and complete live server round-trip testing.
 
 - [Specification](docs/wayfinder/assets/first-release-specification.md)
 - [Planning map](docs/wayfinder/issues/00-bettereditor-map.md)
