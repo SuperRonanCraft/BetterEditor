@@ -1,0 +1,1551 @@
+{
+  "[\"ops-name-color\"]": {
+    "title": "Ops name color",
+    "description": "Color for operator names: use 0–9, a–f, a hex color such as #613e1d, or none to leave names unchanged.",
+    "x-section": "Names and appearance"
+  },
+  "[\"nickname-prefix\"]": {
+    "title": "Nickname prefix",
+    "description": "Text shown before nicknames so players can distinguish them from account names. The essentials.nick.hideprefix permission bypasses it.",
+    "x-section": "Names and appearance"
+  },
+  "[\"max-nick-length\"]": {
+    "title": "Max nick length",
+    "description": "Maximum nickname length, excluding the nickname prefix.",
+    "x-section": "Names and appearance"
+  },
+  "[\"allowed-nicks-regex\"]": {
+    "title": "Allowed nicks regex",
+    "description": "Regular expression that nicknames must match. The essentials.nick.allowunsafe permission bypasses this check.",
+    "x-section": "Names and appearance"
+  },
+  "[\"nick-blacklist\"]": {
+    "title": "Nick blacklist",
+    "description": "Blocked nickname phrases or regular expressions. Leave empty to allow all names that pass the other checks.",
+    "x-section": "Names and appearance",
+    "type": [
+      "array",
+      "null"
+    ],
+    "items": {
+      "type": "string"
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "array"
+  },
+  "[\"ignore-colors-in-max-nick-length\"]": {
+    "title": "Ignore colors in max nick length",
+    "description": "Count only visible characters when checking nickname length.",
+    "x-section": "Names and appearance"
+  },
+  "[\"reset-nick-on-name-change\"]": {
+    "title": "Reset nick on name change",
+    "description": "Clear a saved nickname when the player changes their Minecraft account name.",
+    "x-section": "Names and appearance"
+  },
+  "[\"hide-displayname-in-vanish\"]": {
+    "title": "Hide displayname in vanish",
+    "description": "Hide vanished players’ display names to avoid revealing that they are online.",
+    "x-section": "Names and appearance"
+  },
+  "[\"change-displayname\"]": {
+    "title": "Change displayname",
+    "description": "Let EssentialsX manage player display names. Disable if another plugin owns them.",
+    "x-section": "Names and appearance"
+  },
+  "[\"change-tab-complete-name\"]": {
+    "title": "Change tab complete name",
+    "description": "Suggest display names instead of account names in EssentialsX command completion.",
+    "x-section": "Names and appearance"
+  },
+  "[\"list\"]": {
+    "title": "List",
+    "description": "Group players in /list. Values can be space-separated group names, a player-count limit, hidden, or * for all players.",
+    "x-section": "Names and appearance",
+    "x-yamlFallback": true,
+    "additionalProperties": {
+      "type": [
+        "string",
+        "number",
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "[\"list\",\"Admins\"]": {
+    "title": "Admins",
+    "description": "Groups shown under Admins in /list. Separate group names with spaces."
+  },
+  "[\"real-names-on-list\"]": {
+    "title": "Real names on list",
+    "description": "Show account names alongside nicknames in /list.",
+    "x-section": "Names and appearance"
+  },
+  "[\"teleport-safety\"]": {
+    "title": "Teleport safety",
+    "description": "Find a nearby safe destination when a teleport would be unsafe. Disable to cancel unsafe teleports instead.",
+    "x-section": "Teleportation"
+  },
+  "[\"force-disable-teleport-safety\"]": {
+    "title": "Force disable teleport safety",
+    "description": "Allow unsafe destinations without a warning when teleport-safety is also enabled.",
+    "x-section": "Teleportation"
+  },
+  "[\"force-safe-teleport-location\"]": {
+    "title": "Force safe teleport location",
+    "description": "Apply safe-location checks even to players in creative, adventure or god mode.",
+    "x-section": "Teleportation"
+  },
+  "[\"is-water-safe\"]": {
+    "title": "Is water safe",
+    "description": "Allow water blocks as safe teleport destinations.",
+    "x-section": "Teleportation"
+  },
+  "[\"teleport-passenger-dismount\"]": {
+    "title": "Teleport passenger dismount",
+    "description": "Remove passengers before teleporting. Disable to cancel teleports while carrying passengers.",
+    "x-section": "Teleportation"
+  },
+  "[\"teleport-cooldown\"]": {
+    "title": "Teleport cooldown",
+    "description": "Seconds players must wait between teleport commands.",
+    "x-section": "Teleportation"
+  },
+  "[\"teleport-delay\"]": {
+    "title": "Teleport delay",
+    "description": "Seconds before a teleport begins. Movement or damage during the wait cancels it.",
+    "x-section": "Teleportation"
+  },
+  "[\"teleport-invulnerability\"]": {
+    "title": "Teleport invulnerability",
+    "description": "Seconds after teleporting during which players cannot deal or receive PvP damage.",
+    "x-section": "Teleportation"
+  },
+  "[\"teleport-to-center\"]": {
+    "title": "Teleport to center",
+    "description": "Place players at the center of the destination block.",
+    "x-section": "Teleportation"
+  },
+  "[\"per-warp-permission\"]": {
+    "title": "Per warp permission",
+    "description": "Require essentials.warps.<name> for each warp.",
+    "x-section": "Teleportation"
+  },
+  "[\"world-teleport-permissions\"]": {
+    "title": "World teleport permissions",
+    "description": "Require essentials.worlds.<world> for cross-world teleport commands. Homes and warps use separate settings.",
+    "x-section": "Teleportation"
+  },
+  "[\"register-back-in-listener\"]": {
+    "title": "Register back in listener",
+    "description": "Record teleports made by other plugins as destinations for /back.",
+    "x-section": "Teleportation"
+  },
+  "[\"tpa-accept-cancellation\"]": {
+    "title": "Tpa accept cancellation",
+    "description": "Seconds before a pending teleport request expires. Use 0 for no expiry.",
+    "x-section": "Teleportation"
+  },
+  "[\"tpa-max-requests\"]": {
+    "title": "Tpa max requests",
+    "description": "Maximum pending requests per player; older requests expire when the limit is exceeded.",
+    "x-section": "Teleportation"
+  },
+  "[\"heal-cooldown\"]": {
+    "title": "Heal cooldown",
+    "description": "Seconds between uses of /heal or /feed.",
+    "x-section": "Items and abilities"
+  },
+  "[\"remove-effects-on-heal\"]": {
+    "title": "Remove effects on heal",
+    "description": "Clear potion effects when a player is healed.",
+    "x-section": "Items and abilities"
+  },
+  "[\"near-radius\"]": {
+    "title": "Near radius",
+    "description": "Default search distance in blocks for /near.",
+    "x-section": "Items and abilities"
+  },
+  "[\"item-spawn-blacklist\"]": {
+    "title": "Item spawn blacklist",
+    "description": "Comma-separated materials blocked from /item and /give, such as lava_bucket,tnt. Blank blocks nothing.",
+    "x-section": "Items and abilities",
+    "type": [
+      "string",
+      "null"
+    ],
+    "x-yamlFallback": false,
+    "x-emptyType": "string"
+  },
+  "[\"permission-based-item-spawn\"]": {
+    "title": "Permission based item spawn",
+    "description": "Use item permissions instead of the item spawn blacklist.",
+    "x-section": "Items and abilities"
+  },
+  "[\"spawnmob-limit\"]": {
+    "title": "Spawnmob limit",
+    "description": "Maximum entities spawned by one /spawnmob command.",
+    "x-section": "Items and abilities"
+  },
+  "[\"warn-on-smite\"]": {
+    "title": "Warn on smite",
+    "description": "Notify a player when /lightning strikes them.",
+    "x-section": "Items and abilities"
+  },
+  "[\"drop-items-if-full\"]": {
+    "title": "Drop items if full",
+    "description": "Drop granted items at the player’s feet when their inventory is full.",
+    "x-section": "Items and abilities"
+  },
+  "[\"world-change-fly-reset\"]": {
+    "title": "World change fly reset",
+    "description": "Recheck flight permission when changing worlds and disable flight when it is not allowed.",
+    "x-section": "Items and abilities"
+  },
+  "[\"world-change-preserve-flying\"]": {
+    "title": "World change preserve flying",
+    "description": "Keep permitted flight active across world changes on Minecraft 1.17 and later.",
+    "x-section": "Items and abilities"
+  },
+  "[\"gamemode-change-preserve-flying\"]": {
+    "title": "Gamemode change preserve flying",
+    "description": "Keep permitted flight active when changing game mode.",
+    "x-section": "Items and abilities"
+  },
+  "[\"world-change-speed-reset\"]": {
+    "title": "World change speed reset",
+    "description": "Reapply speed permissions and configured speed limits when changing worlds.",
+    "x-section": "Items and abilities"
+  },
+  "[\"remove-god-on-disconnect\"]": {
+    "title": "Remove god on disconnect",
+    "description": "Turn off god mode when a player disconnects.",
+    "x-section": "Items and abilities"
+  },
+  "[\"no-god-in-worlds\"]": {
+    "title": "No god in worlds",
+    "description": "Worlds where god mode is automatically disabled. Leave empty for no world restrictions.",
+    "x-section": "Items and abilities",
+    "type": [
+      "array",
+      "null"
+    ],
+    "items": {
+      "type": "string"
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "array"
+  },
+  "[\"default-stack-size\"]": {
+    "title": "Default stack size",
+    "description": "Default quantity for /item and /give. Values below 1 use the material’s maximum stack size.",
+    "x-section": "Items and abilities"
+  },
+  "[\"oversized-stacksize\"]": {
+    "title": "Oversized stacksize",
+    "description": "Item count in oversized stacks for players with essentials.oversizedstacks.",
+    "x-section": "Items and abilities"
+  },
+  "[\"repair-enchanted\"]": {
+    "title": "Repair enchanted",
+    "description": "Allow enchanted items to be repaired. When disabled, essentials.repair.enchanted can grant an exception.",
+    "x-section": "Items and abilities"
+  },
+  "[\"unsafe-enchantments\"]": {
+    "title": "Unsafe enchantments",
+    "description": "Allow enchantments beyond normal limits in kits and spawned items; some combinations may behave incorrectly.",
+    "x-section": "Items and abilities"
+  },
+  "[\"tree-command-range-limit\"]": {
+    "title": "Tree command range limit",
+    "description": "Maximum distance in blocks for /tree and /bigtree targets.",
+    "x-section": "Items and abilities"
+  },
+  "[\"login-attack-delay\"]": {
+    "title": "Login attack delay",
+    "description": "Seconds after joining before a player can damage others.",
+    "x-section": "Items and abilities"
+  },
+  "[\"max-walk-speed\"]": {
+    "title": "Max walk speed",
+    "description": "Maximum walking-speed ratio, from 0.1 to 1.0, for players without the bypass permission.",
+    "x-section": "Items and abilities"
+  },
+  "[\"max-fly-speed\"]": {
+    "title": "Max fly speed",
+    "description": "Maximum flying-speed ratio, from 0.1 to 1.0, for players without the bypass permission.",
+    "x-section": "Items and abilities"
+  },
+  "[\"milk-bucket-easter-egg\"]": {
+    "title": "Milk bucket easter egg",
+    "description": "Allow left-clicking a mob with a milk bucket to turn it into a baby.",
+    "x-section": "Items and abilities"
+  },
+  "[\"send-fly-enable-on-join\"]": {
+    "title": "Send fly enable on join",
+    "description": "Tell players when flight is enabled as they join.",
+    "x-section": "Items and abilities"
+  },
+  "[\"world-time-permissions\"]": {
+    "title": "World time permissions",
+    "description": "Require essentials.time.world.<world> when changing a world’s time.",
+    "x-section": "Items and abilities"
+  },
+  "[\"allow-direct-hat\"]": {
+    "title": "Allow direct hat",
+    "description": "Allow players to equip a held item as a hat by clicking their helmet slot.",
+    "x-section": "Items and abilities"
+  },
+  "[\"max-projectile-speed\"]": {
+    "title": "Max projectile speed",
+    "description": "Maximum speed for projectiles spawned by /fireball.",
+    "x-section": "Items and abilities"
+  },
+  "[\"max-itemlore-lines\"]": {
+    "title": "Max itemlore lines",
+    "description": "Maximum number of item lore lines allowed by /itemlore.",
+    "x-section": "Items and abilities"
+  },
+  "[\"overridden-commands\"]": {
+    "title": "Overridden commands",
+    "description": "Commands EssentialsX should try to retain when another plugin registers the same name. Use server command aliases for guaranteed routing.",
+    "x-section": "Commands and permissions",
+    "type": [
+      "array",
+      "null"
+    ],
+    "items": {
+      "type": "string"
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "array"
+  },
+  "[\"disabled-commands\"]": {
+    "title": "Disabled commands",
+    "description": "EssentialsX commands to disable. Enter command names without a leading slash.",
+    "x-section": "Commands and permissions",
+    "type": [
+      "array",
+      "null"
+    ],
+    "items": {
+      "type": "string"
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "array"
+  },
+  "[\"verbose-command-usages\"]": {
+    "title": "Verbose command usages",
+    "description": "Show detailed command usage instead of one condensed usage message.",
+    "x-section": "Commands and permissions"
+  },
+  "[\"player-commands\"]": {
+    "title": "Player commands",
+    "description": "Permissions granted by EssentialsX’s built-in permission system, without the essentials. prefix. Requires use-bukkit-permissions to be disabled.",
+    "x-section": "Commands and permissions"
+  },
+  "[\"use-bukkit-permissions\"]": {
+    "title": "Use bukkit permissions",
+    "description": "Use Bukkit’s permissions system. Disable only when using the built-in player-commands list.",
+    "x-section": "Commands and permissions"
+  },
+  "[\"command-cooldowns\"]": {
+    "title": "Command cooldowns",
+    "description": "Cooldown in seconds per command, without /. Wildcards and patterns beginning with ^ are supported.",
+    "x-section": "Commands and permissions",
+    "type": [
+      "object",
+      "null"
+    ],
+    "additionalProperties": {
+      "type": "number",
+      "default": 0
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "object",
+    "x-editor": {
+      "collection": "map"
+    }
+  },
+  "[\"command-cooldown-persistence\"]": {
+    "title": "Command cooldown persistence",
+    "description": "Keep command cooldowns across server restarts.",
+    "x-section": "Commands and permissions"
+  },
+  "[\"default-enabled-confirm-commands\"]": {
+    "title": "Default enabled confirm commands",
+    "description": "Commands that require confirmation by default, such as pay or clearinventory.",
+    "x-section": "Commands and permissions",
+    "type": [
+      "array",
+      "null"
+    ],
+    "items": {
+      "type": "string"
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "array"
+  },
+  "[\"non-ess-in-help\"]": {
+    "title": "Non ess in help",
+    "description": "Include commands from other plugins in /help.",
+    "x-section": "Commands and permissions"
+  },
+  "[\"hide-permissionless-help\"]": {
+    "title": "Hide permissionless help",
+    "description": "Hide help for plugins the player cannot use, subject to their EssentialsX help permissions.",
+    "x-section": "Commands and permissions"
+  },
+  "[\"notify-no-new-mail\"]": {
+    "title": "Notify no new mail",
+    "description": "Tell players when they have no unread mail.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"notify-player-of-mail-cooldown\"]": {
+    "title": "Notify player of mail cooldown",
+    "description": "Minimum seconds between notifications about unread mail.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"socialspy-commands\"]": {
+    "title": "Socialspy commands",
+    "description": "Commands monitored by SocialSpy. Enter * to monitor all commands.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"socialspy-listen-muted-players\"]": {
+    "title": "Socialspy listen muted players",
+    "description": "Include muted players’ messages in SocialSpy and mark them as muted.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"socialspy-messages\"]": {
+    "title": "Socialspy messages",
+    "description": "Monitor private messages as well as the configured SocialSpy commands.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"socialspy-uses-displaynames\"]": {
+    "title": "Socialspy uses displaynames",
+    "description": "Show formatted display names in SocialSpy instead of account names.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"mute-commands\"]": {
+    "title": "Mute commands",
+    "description": "Additional root commands blocked while muted. EssentialsX private messaging is already blocked; * blocks every command.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"per-player-locale\"]": {
+    "title": "Per player locale",
+    "description": "Use each player’s client language when a translation is available.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"message-colors\"]": {
+    "title": "Message colors",
+    "description": "Default colors used in EssentialsX messages. Individual message files may override them.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"message-colors\",\"primary\"]": {
+    "title": "Primary",
+    "description": "Primary message color, as a supported color code or hex value."
+  },
+  "[\"message-colors\",\"secondary\"]": {
+    "title": "Secondary",
+    "description": "Secondary message color, as a supported color code or hex value."
+  },
+  "[\"death-messages\"]": {
+    "title": "Death messages",
+    "description": "Show Minecraft death messages.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"vanishing-items-policy\"]": {
+    "title": "Vanishing items policy",
+    "description": "What happens to Curse of Vanishing items when a player with essentials.keepinv dies.",
+    "x-section": "Messages and moderation",
+    "enum": [
+      "keep",
+      "drop",
+      "delete"
+    ]
+  },
+  "[\"binding-items-policy\"]": {
+    "title": "Binding items policy",
+    "description": "What happens to Curse of Binding items when a player with essentials.keepinv dies.",
+    "x-section": "Messages and moderation",
+    "enum": [
+      "keep",
+      "drop",
+      "delete"
+    ]
+  },
+  "[\"send-info-after-death\"]": {
+    "title": "Send info after death",
+    "description": "Send players their death coordinates.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"allow-silent-join-quit\"]": {
+    "title": "Allow silent join quit",
+    "description": "Allow silent joins and quits through essentials.silentjoin and essentials.silentquit.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"custom-join-message\"]": {
+    "title": "Custom join message",
+    "description": "Join message with placeholders such as {PLAYER} and {USERNAME}. Use none for Minecraft’s message or blank to hide it.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"custom-quit-message\"]": {
+    "title": "Custom quit message",
+    "description": "Quit message with placeholders such as {PLAYER} and {USERNAME}. Use none for Minecraft’s message or blank to hide it.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"custom-new-username-message\"]": {
+    "title": "Custom new username message",
+    "description": "Message for returning players with a changed username. Supports {OLDUSERNAME}; none uses the normal join message.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"use-custom-server-full-message\"]": {
+    "title": "Use custom server full message",
+    "description": "Use the EssentialsX translation for the server-full message.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"use-custom-whitelist-message\"]": {
+    "title": "Use custom whitelist message",
+    "description": "Use the EssentialsX translation for whitelist rejection messages.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"hide-join-quit-messages-above\"]": {
+    "title": "Hide join quit messages above",
+    "description": "Hide join and quit messages once this player-count threshold is reached. Use -1 to always show them.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"mails-per-minute\"]": {
+    "title": "Mails per minute",
+    "description": "Maximum mail messages a player may send per minute.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"max-mute-time\"]": {
+    "title": "Max mute time",
+    "description": "Maximum /mute duration in seconds. Use -1 for unlimited; essentials.mute.unlimited bypasses this limit.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"max-tempban-time\"]": {
+    "title": "Max tempban time",
+    "description": "Maximum /tempban duration in seconds. Use -1 for unlimited; essentials.tempban.unlimited bypasses this limit.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"last-message-reply-recipient\"]": {
+    "title": "Last message reply recipient",
+    "description": "Prefer the player you last messaged as the /reply recipient. Disable to reply to the last incoming sender.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"last-message-reply-recipient-timeout\"]": {
+    "title": "Last message reply recipient timeout",
+    "description": "Seconds before an incoming message can change the preferred reply recipient.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"last-message-reply-vanished\"]": {
+    "title": "Last message reply vanished",
+    "description": "Allow /reply to reach vanished players the sender cannot see.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"delay-motd\"]": {
+    "title": "Delay motd",
+    "description": "Delay in milliseconds before showing the join MOTD. Use -1 to disable the join MOTD.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"teleport-when-freed\"]": {
+    "title": "Teleport when freed",
+    "description": "Where to send players released from jail: their previous location, spawn, or no teleport.",
+    "x-section": "Messages and moderation",
+    "enum": [
+      "back",
+      "spawn",
+      "off"
+    ]
+  },
+  "[\"jail-online-time\"]": {
+    "title": "Jail online time",
+    "description": "Count jail time only while the player is online.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"allow-world-in-broadcastworld\"]": {
+    "title": "Allow world in broadcastworld",
+    "description": "Allow in-game senders to choose a world for /broadcastworld. Disable to restrict them to their current world.",
+    "x-section": "Messages and moderation"
+  },
+  "[\"auto-afk\"]": {
+    "title": "Auto afk",
+    "description": "Seconds of inactivity before automatically marking a player AFK. Use -1 to disable; requires essentials.afk.auto.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"auto-afk-timeout\"]": {
+    "title": "Auto afk timeout",
+    "description": "Seconds AFK before kicking the player or running timeout commands. Use -1 to disable; exempt players are skipped.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"afk-timeout-commands\"]": {
+    "title": "Afk timeout commands",
+    "description": "Commands run instead of an AFK kick. Include one that kicks the player or ends AFK, otherwise these repeat every second. Supports {USERNAME} and {KICKTIME} in minutes.",
+    "x-section": "AFK and sleeping",
+    "type": [
+      "array",
+      "null"
+    ],
+    "items": {
+      "type": "string"
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "array"
+  },
+  "[\"freeze-afk-players\"]": {
+    "title": "Freeze afk players",
+    "description": "Freeze and temporarily protect AFK players. They must use /afk to become active again.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"disable-item-pickup-while-afk\"]": {
+    "title": "Disable item pickup while afk",
+    "description": "Prevent AFK players from collecting dropped items.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"cancel-afk-on-interact\"]": {
+    "title": "Cancel afk on interact",
+    "description": "Mark players active when they interact with the world.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"cancel-afk-on-move\"]": {
+    "title": "Cancel afk on move",
+    "description": "Mark players active when they move.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"cancel-afk-on-chat\"]": {
+    "title": "Cancel afk on chat",
+    "description": "Mark players active when they send a chat message.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"cancel-afk-on-fish\"]": {
+    "title": "Cancel afk on fish",
+    "description": "Mark players active when they use a fishing rod.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"sleep-ignores-afk-players\"]": {
+    "title": "Sleep ignores afk players",
+    "description": "Exclude AFK players from the sleeping requirement for skipping night.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"sleep-ignores-vanished-player\"]": {
+    "title": "Sleep ignores vanished player",
+    "description": "Exclude vanished players from the sleeping requirement for skipping night.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"afk-list-name\"]": {
+    "title": "Afk list name",
+    "description": "Name shown in /list while AFK. Supports {USERNAME}, {PLAYER} and color codes; none leaves it unchanged.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"broadcast-afk-message\"]": {
+    "title": "Broadcast afk message",
+    "description": "Announce AFK changes to everyone. Disable to notify only the affected player.",
+    "x-section": "AFK and sleeping"
+  },
+  "[\"skip-used-one-time-kits-from-kit-list\"]": {
+    "title": "Skip used one time kits from kit list",
+    "description": "Hide one-use kits from /kit list after a player has claimed them.",
+    "x-section": "Kits and signs"
+  },
+  "[\"kit-auto-equip\"]": {
+    "title": "Kit auto equip",
+    "description": "Equip armor from a kit into empty armor slots.",
+    "x-section": "Kits and signs"
+  },
+  "[\"pastebin-createkit\"]": {
+    "title": "Pastebin createkit",
+    "description": "Use an external paste service for /createkit output instead of writing directly to kits.yml.",
+    "x-section": "Kits and signs"
+  },
+  "[\"use-nbt-serialization-in-createkit\"]": {
+    "title": "Use nbt serialization in createkit",
+    "description": "Store kit items with NBT serialization to retain item data. Serialized items depend on compatible server versions.",
+    "x-section": "Kits and signs"
+  },
+  "[\"enabledSigns\"]": {
+    "title": "EnabledSigns",
+    "description": "EssentialsX sign types players may use, such as buy, sell or warp. An empty list disables these sign types.",
+    "x-section": "Kits and signs",
+    "type": [
+      "array",
+      "null"
+    ],
+    "items": {
+      "type": "string"
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "array"
+  },
+  "[\"sign-use-per-second\"]": {
+    "title": "Sign use per second",
+    "description": "Maximum interactions with EssentialsX signs per player per second.",
+    "x-section": "Kits and signs"
+  },
+  "[\"allow-old-id-signs\"]": {
+    "title": "Allow old id signs",
+    "description": "Allow existing signs using legacy numeric item IDs on Minecraft 1.13 and later.",
+    "x-section": "Kits and signs"
+  },
+  "[\"unprotected-sign-names\"]": {
+    "title": "Unprotected sign names",
+    "description": "Sign types EssentialsX should leave unprotected so another plugin can manage them.",
+    "x-section": "Kits and signs",
+    "type": [
+      "array",
+      "null"
+    ],
+    "items": {
+      "type": "string"
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "array"
+  },
+  "[\"update-bed-at-daytime\"]": {
+    "title": "Update bed at daytime",
+    "description": "Update a player’s bed location when they interact with a bed during the day.",
+    "x-section": "Homes"
+  },
+  "[\"world-home-permissions\"]": {
+    "title": "World home permissions",
+    "description": "Require essentials.worlds.<world> when using homes in another world.",
+    "x-section": "Homes"
+  },
+  "[\"sethome-multiple\"]": {
+    "title": "Sethome multiple",
+    "description": "Home limits by permission tier. default is the base limit; other entries use essentials.sethome.multiple.<name>.",
+    "x-section": "Homes",
+    "type": "object",
+    "additionalProperties": {
+      "type": "number",
+      "default": 0
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "object",
+    "x-editor": {
+      "collection": "map"
+    }
+  },
+  "[\"sethome-multiple\",\"default\"]": {
+    "title": "Default",
+    "description": "Home limit for the default multiple-home tier."
+  },
+  "[\"sethome-multiple\",\"vip\"]": {
+    "title": "Vip",
+    "description": "Home limit granted by essentials.sethome.multiple.vip."
+  },
+  "[\"sethome-multiple\",\"staff\"]": {
+    "title": "Staff",
+    "description": "Home limit granted by essentials.sethome.multiple.staff."
+  },
+  "[\"compass-towards-home-perm\"]": {
+    "title": "Compass towards home perm",
+    "description": "Require essentials.home.compass for a compass to point toward a home.",
+    "x-section": "Homes"
+  },
+  "[\"spawn-if-no-home\"]": {
+    "title": "Spawn if no home",
+    "description": "Send players to spawn when they use /home without a saved home.",
+    "x-section": "Homes"
+  },
+  "[\"confirm-home-overwrite\"]": {
+    "title": "Confirm home overwrite",
+    "description": "Ask for confirmation before replacing an existing home.",
+    "x-section": "Homes"
+  },
+  "[\"starting-balance\"]": {
+    "title": "Starting balance",
+    "description": "Balance assigned to new players.",
+    "x-section": "Economy"
+  },
+  "[\"command-costs\"]": {
+    "title": "Command costs",
+    "description": "Price charged each time a command is used. Enter command names without /; kit-tools sets the price of /kit tools.",
+    "x-section": "Economy",
+    "type": [
+      "object",
+      "null"
+    ],
+    "additionalProperties": {
+      "type": "number",
+      "default": 0
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "object",
+    "x-editor": {
+      "collection": "map"
+    }
+  },
+  "[\"currency-symbol\"]": {
+    "title": "Currency symbol",
+    "description": "Symbol shown alongside balances and prices.",
+    "x-section": "Economy"
+  },
+  "[\"currency-symbol-suffix\"]": {
+    "title": "Currency symbol suffix",
+    "description": "Place the currency symbol after the amount.",
+    "x-section": "Economy"
+  },
+  "[\"max-money\"]": {
+    "title": "Max money",
+    "description": "Maximum balance a player can hold.",
+    "x-section": "Economy"
+  },
+  "[\"min-money\"]": {
+    "title": "Min money",
+    "description": "Lowest allowed balance. Use 0 to prevent loans; negative balances require essentials.eco.loan and must remain above negative max-money.",
+    "x-section": "Economy"
+  },
+  "[\"economy-log-enabled\"]": {
+    "title": "Economy log enabled",
+    "description": "Record sign trades and /sell transactions in the economy log.",
+    "x-section": "Economy"
+  },
+  "[\"economy-log-uuids\"]": {
+    "title": "Economy log uuids",
+    "description": "Identify players by UUID instead of username in the economy log.",
+    "x-section": "Economy"
+  },
+  "[\"economy-log-update-enabled\"]": {
+    "title": "Economy log update enabled",
+    "description": "Also record Vault transactions from other plugins. This can produce large logs.",
+    "x-section": "Economy"
+  },
+  "[\"minimum-pay-amount\"]": {
+    "title": "Minimum pay amount",
+    "description": "Smallest amount accepted by /pay.",
+    "x-section": "Economy"
+  },
+  "[\"pay-excludes-ignore-list\"]": {
+    "title": "Pay excludes ignore list",
+    "description": "Block payments to players who are ignoring the sender.",
+    "x-section": "Economy"
+  },
+  "[\"show-zero-baltop\"]": {
+    "title": "Show zero baltop",
+    "description": "Include non-positive balances in /baltop. Run /baltop force after reloading to refresh the ranking.",
+    "x-section": "Economy"
+  },
+  "[\"baltop-requirements\"]": {
+    "title": "Baltop requirements",
+    "description": "Minimum balance and playtime required to appear in the balance ranking.",
+    "x-section": "Economy"
+  },
+  "[\"baltop-requirements\",\"minimum-balance\"]": {
+    "title": "Minimum balance",
+    "description": "Minimum balance required for /baltop eligibility."
+  },
+  "[\"baltop-requirements\",\"minimum-playtime\"]": {
+    "title": "Minimum playtime",
+    "description": "Minimum playtime in seconds required for /baltop eligibility."
+  },
+  "[\"baltop-entry-limit\"]": {
+    "title": "Baltop entry limit",
+    "description": "Maximum cached balance-ranking entries. Use -1 for no limit.",
+    "x-section": "Economy"
+  },
+  "[\"sell-multipliers\"]": {
+    "title": "Sell multipliers",
+    "description": "Sale-price multipliers by permission tier. Other tiers use essentials.sell.multiplier.<name>.",
+    "x-section": "Economy",
+    "type": "object",
+    "additionalProperties": {
+      "type": "number",
+      "default": 0
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "object",
+    "x-editor": {
+      "collection": "map"
+    }
+  },
+  "[\"sell-multipliers\",\"default\"]": {
+    "title": "Default",
+    "description": "Base multiplier for sales without a higher permission tier."
+  },
+  "[\"sell-multipliers\",\"double\"]": {
+    "title": "Double",
+    "description": "Sale multiplier granted by essentials.sell.multiplier.double."
+  },
+  "[\"sell-multipliers\",\"triple\"]": {
+    "title": "Triple",
+    "description": "Sale multiplier granted by essentials.sell.multiplier.triple."
+  },
+  "[\"npcs-in-balance-ranking\"]": {
+    "title": "Npcs in balance ranking",
+    "description": "Include NPC accounts, such as faction balances, in balance rankings.",
+    "x-section": "Economy"
+  },
+  "[\"allow-bulk-buy-sell\"]": {
+    "title": "Allow bulk buy sell",
+    "description": "Allow sneaking players to buy or sell multiple items through signs.",
+    "x-section": "Economy"
+  },
+  "[\"allow-selling-named-items\"]": {
+    "title": "Allow selling named items",
+    "description": "Allow /sell to sell custom-named items.",
+    "x-section": "Economy"
+  },
+  "[\"chat\"]": {
+    "title": "Chat",
+    "description": "Requires EssentialsX Chat. Configure message formats, chat range and world aliases.",
+    "x-section": "Chat module"
+  },
+  "[\"chat\",\"radius\"]": {
+    "title": "Radius",
+    "description": "Chat range in blocks. Use 0 for global chat; shout and spy permissions can bypass the range."
+  },
+  "[\"chat\",\"format\"]": {
+    "title": "Format",
+    "description": "Default chat format. Use {DISPLAYNAME} and {MESSAGE}; display names already include prefixes and suffixes. A mapping can define normal, question and shout formats.",
+    "x-yamlFallback": true,
+    "type": [
+      "string",
+      "object"
+    ],
+    "additionalProperties": {
+      "type": "string"
+    }
+  },
+  "[\"chat\",\"group-formats\"]": {
+    "title": "Group formats",
+    "description": "Chat formats by case-sensitive permission group name or LuckPerms display alias. Each value can be a format string or a mapping of chat types.",
+    "x-yamlFallback": true,
+    "type": [
+      "object",
+      "null"
+    ],
+    "additionalProperties": {
+      "type": [
+        "string",
+        "object"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "[\"chat\",\"world-aliases\"]": {
+    "title": "World aliases",
+    "description": "Short display names for worlds used by the {WORLD} chat placeholder. Keys must match world names.",
+    "type": [
+      "object",
+      "null"
+    ],
+    "additionalProperties": {
+      "type": "string",
+      "default": ""
+    },
+    "x-yamlFallback": false,
+    "x-emptyType": "object",
+    "x-editor": {
+      "collection": "map"
+    }
+  },
+  "[\"chat\",\"shout-default\"]": {
+    "title": "Shout default",
+    "description": "Start players in shout mode by default."
+  },
+  "[\"chat\",\"persist-shout\"]": {
+    "title": "Persist shout",
+    "description": "Remember shout mode across server restarts."
+  },
+  "[\"chat\",\"question-enabled\"]": {
+    "title": "Question enabled",
+    "description": "Allow players to use question chat."
+  },
+  "[\"chat\",\"paper-chat-events\"]": {
+    "title": "Paper chat events",
+    "description": "Use Paper’s modern chat events for features such as hover and click actions. Requires a server restart after changes."
+  },
+  "[\"protect\"]": {
+    "title": "Protect",
+    "description": "Requires EssentialsX Protect for world protection and EssentialsX AntiBuild for build permissions, alerts and blacklists. Enabled prevention switches block the named behavior.",
+    "x-section": "Protection and building"
+  },
+  "[\"protect\",\"prevent\"]": {
+    "title": "Prevent",
+    "description": "Choose which world behaviors and entity actions to block."
+  },
+  "[\"protect\",\"prevent\",\"transformation\"]": {
+    "title": "Transformation",
+    "description": "Prevent selected mob transformations when their switches are enabled."
+  },
+  "[\"protect\",\"prevent\",\"spawn\"]": {
+    "title": "Spawn",
+    "description": "Prevent spawning for each enabled mob type."
+  },
+  "[\"protect\",\"creeper\"]": {
+    "title": "Creeper",
+    "description": "Additional limits on creeper explosions."
+  },
+  "[\"protect\",\"creeper\",\"max-height\"]": {
+    "title": "Max height",
+    "description": "Highest Y level where creepers may explode. Use -1 for no height limit; the explosion prevention switch takes precedence."
+  },
+  "[\"protect\",\"disable\"]": {
+    "title": "Disable",
+    "description": "Disable selected damage types and behaviors. Build and item-use restrictions require EssentialsX AntiBuild."
+  },
+  "[\"protect\",\"disable\",\"weather\"]": {
+    "title": "Weather",
+    "description": "Disable selected weather effects."
+  },
+  "[\"protect\",\"disable\",\"build\"]": {
+    "title": "Build",
+    "description": "Require essentials.build to place or break blocks. Requires EssentialsX AntiBuild."
+  },
+  "[\"protect\",\"disable\",\"use\"]": {
+    "title": "Use",
+    "description": "Require essentials.build to use items. Requires EssentialsX AntiBuild."
+  },
+  "[\"protect\",\"disable\",\"warn-on-build-disallow\"]": {
+    "title": "Warn on build disallow",
+    "description": "Tell players when EssentialsX AntiBuild denies a build action."
+  },
+  "[\"protect\",\"alert\"]": {
+    "title": "Alert",
+    "description": "Materials that trigger AntiBuild alerts. Enter comma-separated Bukkit material names; blank disables that alert."
+  },
+  "[\"protect\",\"blacklist\"]": {
+    "title": "Blacklist",
+    "description": "Materials restricted by EssentialsX AntiBuild. Enter comma-separated Bukkit material names."
+  },
+  "[\"newbies\"]": {
+    "title": "Newbies",
+    "description": "Requires EssentialsX Spawn. Customize a player’s first join.",
+    "x-section": "Spawn and new players"
+  },
+  "[\"newbies\",\"announce-format\"]": {
+    "title": "Announce format",
+    "description": "First-join announcement. Supports {DISPLAYNAME}; blank disables it."
+  },
+  "[\"newbies\",\"spawnpoint\"]": {
+    "title": "Spawnpoint",
+    "description": "Spawn group for new players, created with /setspawn <group>. Use none for the world’s spawnpoint."
+  },
+  "[\"newbies\",\"kit\"]": {
+    "title": "Kit",
+    "description": "Kit given on first join, ignoring its normal cost, permission and cooldown. Blank disables the starter kit."
+  },
+  "[\"respawn-listener-priority\"]": {
+    "title": "Respawn listener priority",
+    "description": "Event priority for respawning. none uses vanilla handling; high favors EssentialsX Spawn. Requires a server restart.",
+    "x-section": "Spawn and new players",
+    "enum": [
+      "none",
+      "lowest",
+      "low",
+      "normal",
+      "high",
+      "highest",
+      "monitor"
+    ]
+  },
+  "[\"spawn-join-listener-priority\"]": {
+    "title": "Spawn join listener priority",
+    "description": "Event priority for join spawning. Other spawn plugins may compete with this handler. Requires a server restart.",
+    "x-section": "Spawn and new players",
+    "enum": [
+      "none",
+      "lowest",
+      "low",
+      "normal",
+      "high",
+      "highest",
+      "monitor"
+    ]
+  },
+  "[\"respawn-at-home\"]": {
+    "title": "Respawn at home",
+    "description": "Respawn players at their first home or bed instead of the server spawn.",
+    "x-section": "Spawn and new players"
+  },
+  "[\"respawn-at-home-bed\"]": {
+    "title": "Respawn at home bed",
+    "description": "Prefer the bed over the first home when respawn-at-home is enabled.",
+    "x-section": "Spawn and new players"
+  },
+  "[\"respawn-at-anchor\"]": {
+    "title": "Respawn at anchor",
+    "description": "Respect saved respawn anchors when choosing a respawn location.",
+    "x-section": "Spawn and new players"
+  },
+  "[\"random-spawn-location\"]": {
+    "title": "Random spawn location",
+    "description": "Random-spawn location name configured by /settpr or tpr.yml. Overrides the new-player spawnpoint; none disables it.",
+    "x-section": "Spawn and new players"
+  },
+  "[\"random-respawn-location\"]": {
+    "title": "Random respawn location",
+    "description": "Random-respawn location name from tpr.yml. Use none to disable.",
+    "x-section": "Spawn and new players"
+  },
+  "[\"spawn-on-join\"]": {
+    "title": "Spawn on join",
+    "description": "Use true to send all joining players to spawn, false to disable, or a group name/list to limit it to selected groups.",
+    "x-section": "Spawn and new players",
+    "x-yamlFallback": true,
+    "type": [
+      "boolean",
+      "string",
+      "array"
+    ],
+    "items": {
+      "type": "string"
+    }
+  },
+  "[\"backup\"]": {
+    "title": "Backup",
+    "description": "Run your configured backup script after saving worlds. A backup command must be configured before this feature can create backups.",
+    "x-section": "Server maintenance"
+  },
+  "[\"backup\",\"interval\"]": {
+    "title": "Interval",
+    "description": "Minutes between scheduled backups."
+  },
+  "[\"backup\",\"always-run\"]": {
+    "title": "Always run",
+    "description": "Run scheduled backups even when nobody is online."
+  },
+  "[\"debug\"]": {
+    "title": "Debug",
+    "description": "Write additional diagnostic details to the server console.",
+    "x-section": "Server maintenance"
+  },
+  "[\"safe-usermap-names\"]": {
+    "title": "Safe usermap names",
+    "description": "Sanitize usernames before saving the user map. Usually only disabled for Minecraft China.",
+    "x-section": "Server maintenance"
+  },
+  "[\"log-command-block-commands\"]": {
+    "title": "Log command block commands",
+    "description": "Log commands executed by command blocks.",
+    "x-section": "Server maintenance"
+  },
+  "[\"log-console-commands\"]": {
+    "title": "Log console commands",
+    "description": "Log commands executed by the server console.",
+    "x-section": "Server maintenance"
+  },
+  "[\"update-check\"]": {
+    "title": "Update check",
+    "description": "Check for available EssentialsX updates.",
+    "x-section": "Server maintenance"
+  },
+  "[\"protect\",\"prevent\",\"lava-flow\"]": {
+    "title": "Lava flow",
+    "description": "Enable to prevent lava flowing."
+  },
+  "[\"protect\",\"prevent\",\"water-flow\"]": {
+    "title": "Water flow",
+    "description": "Enable to prevent water flowing."
+  },
+  "[\"protect\",\"prevent\",\"water-bucket-flow\"]": {
+    "title": "Water bucket flow",
+    "description": "Enable to prevent water placed from buckets flowing."
+  },
+  "[\"protect\",\"prevent\",\"fire-spread\"]": {
+    "title": "Fire spread",
+    "description": "Enable to prevent fire spreading."
+  },
+  "[\"protect\",\"prevent\",\"lava-fire-spread\"]": {
+    "title": "Lava fire spread",
+    "description": "Enable to prevent lava starting fires."
+  },
+  "[\"protect\",\"prevent\",\"lava-itemdamage\"]": {
+    "title": "Lava itemdamage",
+    "description": "Enable to prevent lava damaging dropped items."
+  },
+  "[\"protect\",\"prevent\",\"flint-fire\"]": {
+    "title": "Flint fire",
+    "description": "Enable to prevent flint and steel starting fires."
+  },
+  "[\"protect\",\"prevent\",\"lightning-fire-spread\"]": {
+    "title": "Lightning fire spread",
+    "description": "Enable to prevent lightning starting fires."
+  },
+  "[\"protect\",\"prevent\",\"portal-creation\"]": {
+    "title": "Portal creation",
+    "description": "Enable to prevent portal creation."
+  },
+  "[\"protect\",\"prevent\",\"tnt-explosion\"]": {
+    "title": "Tnt explosion",
+    "description": "Enable to prevent TNT explosions."
+  },
+  "[\"protect\",\"prevent\",\"tnt-playerdamage\"]": {
+    "title": "Tnt playerdamage",
+    "description": "Enable to prevent TNT damage to players."
+  },
+  "[\"protect\",\"prevent\",\"tnt-itemdamage\"]": {
+    "title": "Tnt itemdamage",
+    "description": "Enable to prevent TNT damage to dropped items."
+  },
+  "[\"protect\",\"prevent\",\"tnt-minecart-explosion\"]": {
+    "title": "Tnt minecart explosion",
+    "description": "Enable to prevent TNT minecart explosions."
+  },
+  "[\"protect\",\"prevent\",\"tnt-minecart-playerdamage\"]": {
+    "title": "Tnt minecart playerdamage",
+    "description": "Enable to prevent TNT minecart damage to players."
+  },
+  "[\"protect\",\"prevent\",\"tnt-minecart-itemdamage\"]": {
+    "title": "Tnt minecart itemdamage",
+    "description": "Enable to prevent TNT minecart damage to dropped items."
+  },
+  "[\"protect\",\"prevent\",\"fireball-explosion\"]": {
+    "title": "Fireball explosion",
+    "description": "Enable to prevent fireball explosions."
+  },
+  "[\"protect\",\"prevent\",\"fireball-fire\"]": {
+    "title": "Fireball fire",
+    "description": "Enable to prevent fireball ignition."
+  },
+  "[\"protect\",\"prevent\",\"fireball-playerdamage\"]": {
+    "title": "Fireball playerdamage",
+    "description": "Enable to prevent fireball damage to players."
+  },
+  "[\"protect\",\"prevent\",\"fireball-itemdamage\"]": {
+    "title": "Fireball itemdamage",
+    "description": "Enable to prevent fireball damage to dropped items."
+  },
+  "[\"protect\",\"prevent\",\"windcharge-explosion\"]": {
+    "title": "Windcharge explosion",
+    "description": "Enable to prevent wind charge explosions."
+  },
+  "[\"protect\",\"prevent\",\"witherskull-explosion\"]": {
+    "title": "Witherskull explosion",
+    "description": "Enable to prevent wither skull explosions."
+  },
+  "[\"protect\",\"prevent\",\"witherskull-playerdamage\"]": {
+    "title": "Witherskull playerdamage",
+    "description": "Enable to prevent wither skull damage to players."
+  },
+  "[\"protect\",\"prevent\",\"witherskull-itemdamage\"]": {
+    "title": "Witherskull itemdamage",
+    "description": "Enable to prevent wither skull damage to dropped items."
+  },
+  "[\"protect\",\"prevent\",\"wither-spawnexplosion\"]": {
+    "title": "Wither spawnexplosion",
+    "description": "Enable to prevent the wither spawn explosion."
+  },
+  "[\"protect\",\"prevent\",\"wither-blockreplace\"]": {
+    "title": "Wither blockreplace",
+    "description": "Enable to prevent withers replacing blocks."
+  },
+  "[\"protect\",\"prevent\",\"creeper-explosion\"]": {
+    "title": "Creeper explosion",
+    "description": "Enable to prevent creeper explosions."
+  },
+  "[\"protect\",\"prevent\",\"creeper-playerdamage\"]": {
+    "title": "Creeper playerdamage",
+    "description": "Enable to prevent creeper damage to players."
+  },
+  "[\"protect\",\"prevent\",\"creeper-itemdamage\"]": {
+    "title": "Creeper itemdamage",
+    "description": "Enable to prevent creeper damage to dropped items."
+  },
+  "[\"protect\",\"prevent\",\"creeper-blockdamage\"]": {
+    "title": "Creeper blockdamage",
+    "description": "Enable to prevent creeper damage to blocks."
+  },
+  "[\"protect\",\"prevent\",\"ender-crystal-explosion\"]": {
+    "title": "Ender crystal explosion",
+    "description": "Enable to prevent end crystal explosions."
+  },
+  "[\"protect\",\"prevent\",\"enderdragon-blockdamage\"]": {
+    "title": "Enderdragon blockdamage",
+    "description": "Enable to prevent ender dragons damaging blocks."
+  },
+  "[\"protect\",\"prevent\",\"enderman-pickup\"]": {
+    "title": "Enderman pickup",
+    "description": "Enable to prevent endermen picking up blocks."
+  },
+  "[\"protect\",\"prevent\",\"villager-death\"]": {
+    "title": "Villager death",
+    "description": "Enable to prevent villagers dying."
+  },
+  "[\"protect\",\"prevent\",\"bed-explosion\"]": {
+    "title": "Bed explosion",
+    "description": "Enable to prevent bed explosions."
+  },
+  "[\"protect\",\"prevent\",\"respawn-anchor-explosion\"]": {
+    "title": "Respawn anchor explosion",
+    "description": "Enable to prevent respawn anchor explosions."
+  },
+  "[\"protect\",\"prevent\",\"entitytarget\"]": {
+    "title": "Entitytarget",
+    "description": "Enable to prevent mobs targeting players unless they have essentials.protect.entitytarget.bypass."
+  },
+  "[\"protect\",\"prevent\",\"zombie-door-break\"]": {
+    "title": "Zombie door break",
+    "description": "Enable to prevent zombies breaking doors."
+  },
+  "[\"protect\",\"prevent\",\"ravager-thief\"]": {
+    "title": "Ravager thief",
+    "description": "Enable to prevent ravagers destroying blocks."
+  },
+  "[\"protect\",\"prevent\",\"sheep-eat-grass\"]": {
+    "title": "Sheep eat grass",
+    "description": "Enable to prevent sheep eating grass."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"creeper\"]": {
+    "title": "Creeper",
+    "description": "Enable to prevent creeper spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"skeleton\"]": {
+    "title": "Skeleton",
+    "description": "Enable to prevent skeleton spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"spider\"]": {
+    "title": "Spider",
+    "description": "Enable to prevent spider spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"giant\"]": {
+    "title": "Giant",
+    "description": "Enable to prevent giant spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"zombie\"]": {
+    "title": "Zombie",
+    "description": "Enable to prevent zombie spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"slime\"]": {
+    "title": "Slime",
+    "description": "Enable to prevent slime spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"ghast\"]": {
+    "title": "Ghast",
+    "description": "Enable to prevent ghast spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"pig_zombie\"]": {
+    "title": "Pig zombie",
+    "description": "Enable to prevent pig zombie spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"enderman\"]": {
+    "title": "Enderman",
+    "description": "Enable to prevent enderman spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"cave_spider\"]": {
+    "title": "Cave spider",
+    "description": "Enable to prevent cave spider spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"silverfish\"]": {
+    "title": "Silverfish",
+    "description": "Enable to prevent silverfish spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"blaze\"]": {
+    "title": "Blaze",
+    "description": "Enable to prevent blaze spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"magma_cube\"]": {
+    "title": "Magma cube",
+    "description": "Enable to prevent magma cube spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"ender_dragon\"]": {
+    "title": "Ender dragon",
+    "description": "Enable to prevent ender dragon spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"pig\"]": {
+    "title": "Pig",
+    "description": "Enable to prevent pig spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"sheep\"]": {
+    "title": "Sheep",
+    "description": "Enable to prevent sheep spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"cow\"]": {
+    "title": "Cow",
+    "description": "Enable to prevent cow spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"chicken\"]": {
+    "title": "Chicken",
+    "description": "Enable to prevent chicken spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"squid\"]": {
+    "title": "Squid",
+    "description": "Enable to prevent squid spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"wolf\"]": {
+    "title": "Wolf",
+    "description": "Enable to prevent wolf spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"mushroom_cow\"]": {
+    "title": "Mushroom cow",
+    "description": "Enable to prevent mushroom cow spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"snowman\"]": {
+    "title": "Snowman",
+    "description": "Enable to prevent snowman spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"ocelot\"]": {
+    "title": "Ocelot",
+    "description": "Enable to prevent ocelot spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"iron_golem\"]": {
+    "title": "Iron golem",
+    "description": "Enable to prevent iron golem spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"villager\"]": {
+    "title": "Villager",
+    "description": "Enable to prevent villager spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"wither\"]": {
+    "title": "Wither",
+    "description": "Enable to prevent wither spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"bat\"]": {
+    "title": "Bat",
+    "description": "Enable to prevent bat spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"witch\"]": {
+    "title": "Witch",
+    "description": "Enable to prevent witch spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"horse\"]": {
+    "title": "Horse",
+    "description": "Enable to prevent horse spawning."
+  },
+  "[\"protect\",\"prevent\",\"spawn\",\"phantom\"]": {
+    "title": "Phantom",
+    "description": "Enable to prevent phantom spawning."
+  },
+  "[\"protect\",\"prevent\",\"transformation\",\"charged-creeper\"]": {
+    "title": "Charged creeper",
+    "description": "Enable to prevent creepers becoming charged."
+  },
+  "[\"protect\",\"prevent\",\"transformation\",\"zombie-villager\"]": {
+    "title": "Zombie villager",
+    "description": "Enable to prevent villagers becoming zombies."
+  },
+  "[\"protect\",\"prevent\",\"transformation\",\"villager\"]": {
+    "title": "Villager",
+    "description": "Enable to prevent zombie villagers being cured."
+  },
+  "[\"protect\",\"prevent\",\"transformation\",\"witch\"]": {
+    "title": "Witch",
+    "description": "Enable to prevent villagers becoming witches."
+  },
+  "[\"protect\",\"prevent\",\"transformation\",\"zombie-pigman\"]": {
+    "title": "Zombie pigman",
+    "description": "Enable to prevent pigs becoming zombified piglins."
+  },
+  "[\"protect\",\"prevent\",\"transformation\",\"drowned\"]": {
+    "title": "Drowned",
+    "description": "Enable to prevent zombies becoming drowned and husks becoming zombies."
+  },
+  "[\"protect\",\"prevent\",\"transformation\",\"mooshroom\"]": {
+    "title": "Mooshroom",
+    "description": "Enable to prevent mooshrooms changing color."
+  },
+  "[\"protect\",\"disable\",\"fall\"]": {
+    "title": "Fall",
+    "description": "Enable to disable fall damage."
+  },
+  "[\"protect\",\"disable\",\"pvp\"]": {
+    "title": "Pvp",
+    "description": "Enable to disable PvP, except between players with essentials.protect.pvp."
+  },
+  "[\"protect\",\"disable\",\"drown\"]": {
+    "title": "Drown",
+    "description": "Enable to disable drowning damage."
+  },
+  "[\"protect\",\"disable\",\"suffocate\"]": {
+    "title": "Suffocate",
+    "description": "Enable to disable suffocation damage."
+  },
+  "[\"protect\",\"disable\",\"lavadmg\"]": {
+    "title": "Lavadmg",
+    "description": "Enable to disable lava damage to players."
+  },
+  "[\"protect\",\"disable\",\"projectiles\"]": {
+    "title": "Projectiles",
+    "description": "Enable to disable projectile damage."
+  },
+  "[\"protect\",\"disable\",\"contactdmg\"]": {
+    "title": "Contactdmg",
+    "description": "Enable to disable contact damage from blocks such as cacti."
+  },
+  "[\"protect\",\"disable\",\"firedmg\"]": {
+    "title": "Firedmg",
+    "description": "Enable to disable fire damage."
+  },
+  "[\"protect\",\"disable\",\"lightning\"]": {
+    "title": "Lightning",
+    "description": "Enable to disable lightning damage."
+  },
+  "[\"protect\",\"disable\",\"wither\"]": {
+    "title": "Wither",
+    "description": "Enable to disable wither damage."
+  },
+  "[\"protect\",\"disable\",\"weather\",\"storm\"]": {
+    "title": "Storm",
+    "description": "Enable to disable storm weather effects."
+  },
+  "[\"protect\",\"disable\",\"weather\",\"thunder\"]": {
+    "title": "Thunder",
+    "description": "Enable to disable thunder weather effects."
+  },
+  "[\"protect\",\"disable\",\"weather\",\"lightning\"]": {
+    "title": "Lightning",
+    "description": "Enable to disable lightning weather effects."
+  },
+  "[\"protect\",\"alert\",\"on-placement\"]": {
+    "title": "On placement",
+    "description": "Comma-separated materials that trigger an alert when placing blocks. Blank disables this alert."
+  },
+  "[\"protect\",\"alert\",\"on-use\"]": {
+    "title": "On use",
+    "description": "Comma-separated materials that trigger an alert when using items. Blank disables this alert."
+  },
+  "[\"protect\",\"alert\",\"on-break\"]": {
+    "title": "On break",
+    "description": "Comma-separated materials that trigger an alert when breaking blocks. Blank disables this alert.",
+    "type": [
+      "string",
+      "null"
+    ],
+    "x-yamlFallback": false,
+    "x-emptyType": "string"
+  },
+  "[\"protect\",\"blacklist\",\"placement\"]": {
+    "title": "Placement",
+    "description": "Comma-separated materials to prevent placing. Blank leaves this unrestricted."
+  },
+  "[\"protect\",\"blacklist\",\"usage\"]": {
+    "title": "Usage",
+    "description": "Comma-separated materials to prevent using. Blank leaves this unrestricted."
+  },
+  "[\"protect\",\"blacklist\",\"break\"]": {
+    "title": "Break",
+    "description": "Comma-separated materials to prevent breaking. Blank leaves this unrestricted.",
+    "type": [
+      "string",
+      "null"
+    ],
+    "x-yamlFallback": false,
+    "x-emptyType": "string"
+  },
+  "[\"protect\",\"blacklist\",\"piston\"]": {
+    "title": "Piston",
+    "description": "Comma-separated materials to prevent moving with pistons. Blank leaves this unrestricted.",
+    "type": [
+      "string",
+      "null"
+    ],
+    "x-yamlFallback": false,
+    "x-emptyType": "string"
+  },
+  "[\"protect\",\"blacklist\",\"dispenser\"]": {
+    "title": "Dispenser",
+    "description": "Comma-separated materials to prevent dispensing. Blank leaves this unrestricted.",
+    "type": [
+      "string",
+      "null"
+    ],
+    "x-yamlFallback": false,
+    "x-emptyType": "string"
+  }
+}

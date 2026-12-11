@@ -21,3 +21,28 @@ test('catalog generation is deterministic and covers pinned defaults', async () 
   assert.equal(Object.keys(editor.profiles[0].schema.properties).length, 156);
   assert.equal(editor.profiles[0].schema['x-bettersync'].plugin, editor.id);
 });
+
+test('authored metadata wins over comments and can omit imported comments', () => {
+  const metadata = { '["delay"]': { title: 'Teleport delay', description: 'Wait before teleporting.' } };
+  assert.equal(generateSchema('# Old comments\ndelay: 0\n', '1.1', metadata).properties.delay.description, 'Wait before teleporting.');
+  assert.equal(generateSchema('# Header\ndelay: 0\n', '1.1', {}, false).properties.delay.description, undefined);
+});
+
+test('current EssentialsX profile has complete authored help and typed empty collections', async () => {
+  const catalog = await build(fileURLToPath(new URL('../', import.meta.url)));
+  const editor = catalog.editors[0];
+  const current = editor.profiles.find(p => p.schemaVersion === editor.defaultProfile);
+  assert.equal(current.schemaVersion, '2.22.0-r2');
+  function check(schema, path = []) {
+    for (const [key, child] of Object.entries(schema.properties ?? {})) {
+      assert.ok(child.title && child.description, [...path, key].join('.'));
+      assert.ok(!child.description.includes('####'), key);
+      if (!path.length) assert.ok(child['x-section'], key);
+      check(child, [...path, key]);
+    }
+  }
+  check(current.schema);
+  assert.equal(current.schema.properties['nick-blacklist']['x-emptyType'], 'array');
+  assert.equal(current.schema.properties['command-costs'].additionalProperties.type, 'number');
+  assert.ok(editor.profiles.some(p => p.schemaVersion === '2.22.0-r1'), 'Existing sessions remain supported');
+});

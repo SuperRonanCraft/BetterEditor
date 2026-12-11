@@ -16,8 +16,2307 @@
         "open": "/bettereditor essentials editor",
         "sync": "/bettereditor essentials editorsync {token}"
       },
-      "defaultProfile": "2.22.0-r1",
+      "defaultProfile": "2.22.0-r2",
       "profiles": [
+        {
+          "schemaVersion": "2.22.0-r2",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "source": {
+            "tag": "2.22.0",
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "release": "https://github.com/EssentialsX/Essentials/releases/tag/2.22.0",
+            "published": "2026-05-31T15:00:46Z",
+            "configSha256": "33802cd382512c8f1d1d4b41058f2030147c46d6f145a21104c9508a81bb3210",
+            "configPath": "Essentials/src/main/resources/config.yml"
+          },
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": [
+              [
+                "chat",
+                "paper-chat-events"
+              ],
+              [
+                "respawn-listener-priority"
+              ],
+              [
+                "spawn-join-listener-priority"
+              ]
+            ]
+          },
+          "defaults": "############################################################\n# +------------------------------------------------------+ #\n# |                       Notes                          | #\n# +------------------------------------------------------+ #\n############################################################\n\n# This is the config file for EssentialsX.\n# This config was generated for version 2.22.0.\n# View the up-to-date default config at https://git.io/JG4z1\n\n# If you want to use special characters in this document, such as accented letters, you MUST save the file as UTF-8, not ANSI.\n# If you receive an error when Essentials loads, ensure that:\n#  - No tabs are present: YAML only allows spaces\n#  - Indents are correct: YAML hierarchy is based entirely on indentation\n#  - You have \"escaped\" all apostrophes in your text: If you want to write \"don't\", for example, write \"don''t\" instead (note the doubled apostrophe)\n#  - Text with symbols is enclosed in single or double quotation marks\n\n# After editing the config, run '/essentials reload' in-game to apply the changes.\n\n# If you need help, you can join the EssentialsX community: https://essentialsx.net/community.html\n\n############################################################\n# +------------------------------------------------------+ #\n# |                 EssentialsX (Global)                 | #\n# +------------------------------------------------------+ #\n############################################################\n\n# A color code between 0-9 or a-f. Set to 'none' to disable.\n# In 1.16+, you can use hex color codes here as well (for example, #613e1d is brown).\nops-name-color: '4'\n\n# The character(s) to prefix all nicknames, so that you know they are not true usernames.\n# Players with 'essentials.nick.hideprefix' will not be prefixed with the character(s).\nnickname-prefix: '~'\n\n# The maximum length allowed in nicknames. The nickname prefix is not included in this.\nmax-nick-length: 16\n\n# The regex pattern used to determine if a requested nickname should be allowed for use.\n# If the requested nickname does not match this pattern, the nickname will be rejected.\n# Players with 'essentials.nick.allowunsafe' will be able to bypass this check.\nallowed-nicks-regex: '^[a-zA-Z_0-9§]+$'\n\n# A list of phrases that cannot be used in nicknames. You can include regular expressions here.\n# Players with 'essentials.nick.blacklist.bypass' will be able to bypass this filter.\nnick-blacklist:\n  #- Notch\n  #- '^Dinnerbone'\n\n# When this option is enabled, nickname length checking will exclude color codes in player names.\n# For example, if \"&6Notch\" has 7 characters (2 are part of a color code), a length of 5 is used when this option is set to true.\nignore-colors-in-max-nick-length: false\n\n# When this option is enabled, any nickname set by a player will be reset when their Minecraft account name changes.\n# This prevents old nicknames (including RGB-formatted ones) from persisting after a name change.\nreset-nick-on-name-change: false\n\n# When this option is enabled, display names for hidden players will not be shown. This prevents players from being\n# able to see that they are online while vanished.\nhide-displayname-in-vanish: true\n\n# Disable this if you have any other plugin that modifies the display name of a player.\nchange-displayname: true\n\n# This option will cause Essentials to show players' display names instead of usernames when tab completing Essentials commands.\n# If your tab completions include prefixes and suffixes, set this option to false.\nchange-tab-complete-name: false\n\n# When EssentialsChat.jar isn't used, force Essentials to add the prefix and suffix from permissions plugins to display names.\n# This setting is ignored if EssentialsChat.jar is used, and defaults to true.\n# The value of 'change-displayname' above must be true.\n# Do not edit this setting unless you know what you are doing!\n#add-prefix-suffix: false\n\n# When this option is enabled, the (tab) player list will be updated with the display name.\n# The value of 'change-displayname' above must be true.\n#change-playerlist: true\n\n# When this option is enabled, player prefixes will be shown in the (tab) player list.\n# This feature only works for Minecraft version 1.8 and higher.\n# The value of 'change-playerlist' above must be true.\n#add-prefix-in-playerlist: true\n\n# When this option is enabled, player suffixes will be shown in the (tab) player list.\n# This feature only works for Minecraft version 1.8 and higher.\n# The value of 'change-playerlist' above must be true.\n#add-suffix-in-playerlist: true\n\n# If the teleport destination is unsafe, should players be teleported to the nearest safe location?\n# If this is set to true, Essentials will attempt to teleport players close to the intended destination.\n# If this is set to false, attempted teleports to unsafe locations will be cancelled with a warning.\nteleport-safety: true\n\n# This forcefully disables teleport safety checks without a warning if attempting to teleport to unsafe locations.\n# Both 'teleport-safety' above and this option must be set to true to force teleportation to dangerous locations.\nforce-disable-teleport-safety: false\n\n# If a player is teleporting to an unsafe location in creative, adventure, or god mode, they will not be teleported to a\n# safe location. If you'd like players to be teleported to a safe location all of the time, set this option to true.\nforce-safe-teleport-location: false\n\n# Consider water blocks as \"safe\", therefore allowing players to teleport\n# using commands such as /home or /spawn to a location that is occupied by water blocks.\nis-water-safe: false\n\n# If a player has any passengers, the teleport will fail. Should their passengers be dismounted before they are teleported?\n# If this is set to true, Essentials will dismount the player's passengers before teleporting.\n# If this is set to false, attempted teleports will be canceled with a warning.\nteleport-passenger-dismount: true\n\n# The delay, in seconds, required between /home, /tp, etc.\nteleport-cooldown: 0\n\n# The delay, in seconds, before a player actually teleports.\n# If the player moves or gets attacked in this timeframe, the teleport is cancelled.\nteleport-delay: 0\n\n# The delay, in seconds, during which a player can't be attacked by other players after being teleported by a command.\n# This also prevents the player from attacking others.\nteleport-invulnerability: 4\n\n# Whether to make all teleportations go to the center of the block, where the x and z coordinates' decimals become .5.\nteleport-to-center: true\n\n# The delay, in seconds, required between /heal or /feed attempts.\nheal-cooldown: 60\n\n# Should potion effects be removed when healing a player?\nremove-effects-on-heal: true\n\n# The default radius when /near is used.\nnear-radius: 200\n\n# What to prevent from /item and /give.\n# Example: item-spawn-blacklist: lava_bucket,tnt,end_crystal\nitem-spawn-blacklist:\n\n# Set this to true if you want permission-based item spawn rules.\n# Note: 'item-spawn-blacklist' above will be ignored if set to true.\n# Example permissions (these go in your permissions manager):\n#  - essentials.itemspawn.item-all\n#  - essentials.itemspawn.item-[itemname]\n#  - essentials.give.item-all\n#  - essentials.give.item-[itemname]\n#  - essentials.unlimited.item-all\n#  - essentials.unlimited.item-[itemname]\n#  - essentials.unlimited.item-waterbucket (Unlimited water placing)\n#\n# For more information, visit https://wiki.ess3.net/wiki/Command_Reference/ICheat#Item.2FGive\npermission-based-item-spawn: false\n\n# The maximum number of entities that can be spawned per use of the /spawnmob command.\nspawnmob-limit: 10\n\n# Should Essentials notify smitten players when /lightning is used?\nwarn-on-smite: true\n\n# Should items be dropped at a player's feet if their inventory is full instead of not giving the item(s)?\ndrop-items-if-full: false\n\n# Should Essentials notify players if they have no new mail?\nnotify-no-new-mail: true\n\n# Specifies the cooldown duration, in seconds, between mail notifications for a player.\n# Useful for servers with high mail traffic.\nnotify-player-of-mail-cooldown: 60\n\n# When a command conflicts with another plugin, Essentials will, by default, try to force the OTHER plugin to take priority.\n# Adding commands to this list will tell Essentials not to \"give up\" the command to other plugins.\n# In this state, which plugin \"wins\" may appear almost random.\n#\n# If you have two plugins with the same command and want to force Essentials to take over, you must set an alias.\n# To force Essentials to handle '/god', alias 'god' to 'essentials:god $1-' in the 'commands.yml' file located in your server's root folder.\n# See https://breezewiki.com/bukkit/wiki/Commands.yml#aliases for more information.\noverridden-commands:\n  #- god\n  #- info\n\n# Disabling commands here will prevent Essentials from handling the command; this will not affect command conflicts.\n# You should not need to disable commands used by other plugins, as they will automatically get priority.\n# See https://breezewiki.com/bukkit/wiki/Commands.yml#aliases to map commands to other plugins.\ndisabled-commands:\n  #- nick\n  #- clear\n\n# Whether Essentials should show detailed command usages.\n# If set to false, Essentials will collapse all usages in to one single usage message.\nverbose-command-usages: true\n\n# These commands will be shown to players with SocialSpy enabled.\n# You can add commands from other plugins to track.\n# Remove any commands you don't want to spy on.\n# Remove the # from '*' to listen to all possible commands.\nsocialspy-commands:\n  #- '*'\n  - action\n  - describe\n  - eaction\n  - edescribe\n  - email\n  - eme\n  - emsg\n  - er\n  - ereply\n  - etell\n  - ewhisper\n  - m\n  - mail\n  - msg\n  - pm\n  - r\n  - reply\n  - t\n  - tell\n  - w\n  - whisper\n\n# Whether private and public messages from muted players should appear in SocialSpy.\n# If true, they will be differentiated from messages sent by normal players.\nsocialspy-listen-muted-players: true\n\n# Whether SocialSpy should spy on private messages in addition to the commands from the list above.\n# If false, it will only monitor the commands from the list above.\nsocialspy-messages: true\n\n# Whether SocialSpy should use formatted display names, which may include color.\n# If false, it will use only actual player names.\nsocialspy-uses-displaynames: true\n\n# The following world settings listen for when a player changes worlds.\n# If you use another plugin to control speed and flight, you should change these to false.\n\n# When a player changes worlds, should Essentials reset their flight?\n# This will disable flight if the player does not have 'essentials.fly'.\nworld-change-fly-reset: true\n\n# Starting in 1.17, Minecraft no longer preserves a player's abilities when they change worlds.\n# Setting this to true will make Essentials preserve a player's flight status when they change worlds.\n# This will only work if the player has the 'essentials.fly' permission.\nworld-change-preserve-flying: true\n\n# Should Essentials preserve a player's flight status when they change game modes?\n# When enabled, if a player is flying when switching game modes, their flight will be maintained.\n# This will only work if the player has the 'essentials.fly' permission.\ngamemode-change-preserve-flying: false\n\n# When a player changes worlds, should Essentials reset their speed according to their permissions?\n# This resets the player's speed to the default if they don't have 'essentials.speed'.\n# If the player doesn't have 'essentials.speed.bypass', their speed will be reset to the maximum values\n# specified in 'max-walk-speed' and 'max-fly-speed' below.\nworld-change-speed-reset: true\n\n# These commands will be disabled when a player is muted.\n# Essentials already disables Essentials messaging commands by default.\n# It only cares about the root command, not args after that (it sees '/f chat' the same as '/f').\n# Remove the # from '*' to disable every command while muted.\nmute-commands:\n  #- '*'\n  - f\n  - kittycannon\n\n# If you do not wish to use a permission system, you can define a list of \"player permissions\" below.\n# This list has no effect if you are using a supported permissions system.\n# If you are using an unsupported permissions system, simply delete this section.\n# Whitelist the commands and permissions you wish to give players by default (everything else is OP only).\n# These are the permissions without the 'essentials.' part.\n#\n# To enable this feature, ensure 'use-bukkit-permissions' below is set to false.\nplayer-commands:\n  - afk\n  - afk.auto\n  - back\n  - back.ondeath\n  - balance\n  - balance.others\n  - balancetop\n  - build\n  - chat.color\n  - chat.format\n  - chat.shout\n  - chat.question\n  - clearinventory\n  - compass\n  - depth\n  - delhome\n  - getpos\n  - geoip.show\n  - help\n  - helpop\n  - home\n  - home.others\n  - ignore\n  - info\n  - itemdb\n  - kit\n  - kits.tools\n  - list\n  - mail\n  - mail.send\n  - me\n  - motd\n  - msg\n  - msg.color\n  - nick\n  - near\n  - pay\n  - ping\n  - protect\n  - r\n  - rules\n  - renamehome\n  - realname\n  - seen\n  - sell\n  - sethome\n  - setxmpp\n  - signs.create.protection\n  - signs.create.trade\n  - signs.break.protection\n  - signs.break.trade\n  - signs.use.balance\n  - signs.use.buy\n  - signs.use.disposal\n  - signs.use.enchant\n  - signs.use.free\n  - signs.use.gamemode\n  - signs.use.heal\n  - signs.use.info\n  - signs.use.kit\n  - signs.use.mail\n  - signs.use.protection\n  - signs.use.repair\n  - signs.use.sell\n  - signs.use.time\n  - signs.use.trade\n  - signs.use.warp\n  - signs.use.weather\n  - spawn\n  - suicide\n  - time\n  - tpa\n  - tpaccept\n  - tpahere\n  - tpdeny\n  - warp\n  - warp.list\n  - world\n  - worth\n  - xmpp\n\n# Use this option to force superperms-based permissions handler regardless of detected installed perms plugin.\n# This is useful if you want superperms-based permissions (with wildcards) for custom permissions plugins.\n# If you wish to use Essentials' built-in permissions using the 'player-commands' section above, set this to false.\nuse-bukkit-permissions: true\n\n# When this option is enabled, one-time use kits (i.e., delay < 0) will be\n# removed from '/kit list' when a player can no longer use them.\nskip-used-one-time-kits-from-kit-list: false\n\n# When enabled, armor from kits will automatically be equipped as long as the player's armor slots are empty.\nkit-auto-equip: false\n\n# Determines the functionality of the /createkit command.\n# If this is true, /createkit will give the user a link with the kit code.\n# If this is false, /createkit will add the kit to the 'kits.yml' config file directly.\npastebin-createkit: false\n\n# Determines if /createkit will generate kits using NBT item serialization.\n# If this is true, /createkit will store items as NBT. Otherwise, it will use Essentials' human-readable item format.\n# By using NBT serialization, /createkit can store items with complex metadata such as shulker boxes and weapons with custom attributes.\n# WARNING: This option only works on 1.15.2+ Paper servers, and it will bypass any custom serializers from other plugins such as Magic.\n# WARNING: When creating kits via /createkit with this option enabled, you will not be able to downgrade your server with these kit items.\n# This option only affects /createkit - you can still create kits by hand in 'kits.yml' using Essentials' human-readable item format.\nuse-nbt-serialization-in-createkit: false\n\n# To enable signs, remove the # symbol. To disable all signs, comment out or remove each sign.\n# See https://wiki.ess3.net/wiki/Sign_Tutorial for instructions on how to use these.\n# Essentials' colored sign support will be enabled when any sign type is enabled.\n# Note: 'color' is not an actual sign type; it enables using color codes on signs when the correct permissions are given.\nenabledSigns:\n  #- color\n  #- balance\n  #- buy\n  #- free\n  #- sell\n  #- trade\n  #- enchant\n  #- repair\n  #- gamemode\n  #- heal\n  #- info\n  #- kit\n  #- mail\n  #- randomteleport\n  #- warp\n  #- anvil\n  #- cartography\n  #- disposal\n  #- grindstone\n  #- loom\n  #- smithing\n  #- workbench\n  #- spawnmob\n  #- time\n  #- weather\n\n# This defines how many times per second Essentials signs can be interacted with per player.\n# Values should be between 1-20, with 20 being virtually no lag protection.\n# Lower numbers will reduce the possibility of lag, but may annoy players.\nsign-use-per-second: 4\n\n# Allow item IDs on pre-existing signs on 1.13 and above.\n# You cannot use item IDs on new signs, but this will allow players to interact with signs that\n# were placed before 1.13.\nallow-old-id-signs: false\n\n# List of sign names Essentials should not protect. This feature is especially useful when\n# another plugin provides a sign that Essentials provides, but Essentials overrides.\n# For example, if a plugin provides a [kit] sign, and you wish to use theirs instead of\n# Essentials', then simply add 'kit' below and Essentials will not protect it.\n#\n# See https://github.com/drtshock/Essentials/pull/699 for more information.\nunprotected-sign-names:\n  #- kit\n\n# Backup runs a custom batch/bash command at a specified interval.\n# The server will save the world before executing the backup command, and disable\n# saving during the backup to prevent world corruption or other conflicts.\n# Backups can also be triggered manually with /backup.\nbackup:\n  # The interval in minutes.\n  interval: 30\n  # If true, the backup task will run even if there are no players online.\n  always-run: false\n  # Unless you add a valid backup command or script here, this feature will be useless.\n  # The example command below utilizes rdiff-backup: https://rdiff-backup.net\n  #command: 'rdiff-backup World1 backups/World1'\n\n# Set this to true to enable permissions per warp.\nper-warp-permission: false\n\n# Sort the output of the /list command by groups.\n# You can hide and merge the groups displayed in /list by defining the desired behavior here.\n# Detailed instructions and examples can be found on the wiki: https://wiki.ess3.net/wiki/List\nlist:\n    # To merge groups under one name in /list, list each group on one line, separated by spaces.\n    #Staff: owner admin moderator\n    Admins: owner admin\n    # To truncate group lists, set a max player limit.\n    #builder: 20\n    # To hide groups, set the group as hidden.\n    #default: hidden\n    # Uncomment the line below to simply list all players with no grouping.\n    #Players: '*'\n\n# Displays real names in /list next to players who are using a nickname.\nreal-names-on-list: false\n\n# More output to the console.\ndebug: false\n\n# Set the locale for all messages.\n# If you don't set this, the default locale of the server will be used.\n# For example, to set the language to English, set locale to 'en'. It will then use the file 'messages_en.properties'.\n# Don't forget to remove the # in front of the line.\n# For more information, visit https://essentialsx.net/wiki/Locale.html\n#locale: en\n\n# Should Essentials use the player's language instead of the server's when sending messages?\n# This is useful if you want to use a different language for your server than for your players.\n# For example, if your server is set to English and a player speaks French, you can set this to true.\n# Essentials will then send messages in French to the player, while messages in the console will remain in English.\n# If a player's language is not known, the server's language (or one defined above) will be used.\nper-player-locale: false\n\n# Change the default primary and secondary colors used in Essentials messages.\n# Some messages may use custom colors, which must be edited in the appropriate message files.\n# For more information on customizing messages, see https://essentialsx.net/wiki/Locale.html\nmessage-colors:\n  primary: '#ffaa00'\n  secondary: '#ff5555'\n\n# Turn off god mode when the player leaves the server.\nremove-god-on-disconnect: false\n\n# After this timeout in seconds, the player will be set as AFK.\n# This feature requires the player to have the 'essentials.afk.auto' permission.\n# Set to -1 for no timeout.\nauto-afk: 300\n\n# After this timeout in seconds, the player will either be kicked from\n# the server or commands in 'afk-timeout-commands' will be executed.\n# The 'essentials.afk.kickexempt' permission overrides this feature.\n# Set to -1 for no timeout.\nauto-afk-timeout: -1\n\n# A list of commands to be executed instead of kicking the player once the\n# threshold defined above in 'afk-auto-timeout' is reached. If this list is empty\n# and 'afk-auto-timeout' is not set to -1, Essentials will default to\n# kicking the player once they reach the timeout threshold.\n#\n# WARNING: You must include a command here that either removes the player from the server\n# or stops them from being AFK. Otherwise, these commands will run every second\n# until the player is no longer AFK!\n#\n# Available placeholders:\n# {USERNAME} - The player's username.\n# {KICKTIME} - The time, in minutes, the player has been AFK for.\nafk-timeout-commands:\n  #- eco take {USERNAME} 10\n  #- kick {USERNAME} You have been kicked for being inactive for {KICKTIME} minutes! You lost $10.\n\n# Set this to true if you want to freeze players when they are AFK.\n# Other players or monsters won't be able to push them out of AFK mode.\n# This will also enable temporary god mode for the AFK player.\n# The player must use the /afk command to leave AFK mode.\nfreeze-afk-players: false\n\n# When a player is AFK, should they be able to pick up items?\n# Enable this if you want to prevent people from idling in mob traps.\ndisable-item-pickup-while-afk: false\n\n# This setting controls if a player is marked as active upon interaction.\ncancel-afk-on-interact: true\n\n# Should Essentials automatically remove AFK status when a player moves?\n# Players will exit AFK on chat or command use, regardless of this setting.\n# Disable this to reduce server lag.\ncancel-afk-on-move: true\n\n# Should Essentials automatically remove AFK status when a player sends a chat message?\ncancel-afk-on-chat: true\n\n# Should Essentials automatically remove AFK status when a player uses a fishing rod?\ncancel-afk-on-fish: true\n\n# Should AFK players be ignored when other players are trying to sleep?\n# When this setting is false, players won't be able to skip the night if some players are AFK.\n# Players with the permission 'essentials.sleepingignored' will always be ignored.\nsleep-ignores-afk-players: true\n\n# Should vanished players be ignored when other players are trying to sleep?\n# When this setting is false, players won't be able to skip the night if vanished players are not sleeping.\n# Players with the permission 'essentials.sleepingignored' will always be ignored.\nsleep-ignores-vanished-player: true\n\n# Change the player's /list name when they are AFK. This is none by default, which specifies that Essentials\n# should not interfere with the AFK player's /list name.\n# You may use color codes, {USERNAME} for the player's name, or {PLAYER} for the player's display name.\nafk-list-name: \"none\"\n\n# When a player enters or exits AFK mode, should the AFK notification be broadcast\n# to the entire server, or just to the player?\n# When this setting is false, only the player will be notified upon changing their AFK state.\nbroadcast-afk-message: true\n\n# You can disable the Minecraft death messages here.\ndeath-messages: true\n\n# How should Essentials handle players with the 'essentials.keepinv' permission who have items with\n# Curse of Vanishing when they die?\n# Valid options are: 'keep', 'drop', and 'delete'.\nvanishing-items-policy: keep\n\n# How should Essentials handle players with the 'essentials.keepinv' permission who have items with\n# Curse of Binding when they die?\n# Valid options are: 'keep', 'drop', and 'delete'.\nbinding-items-policy: keep\n\n# When players die, should they receive the coordinates they died at?\nsend-info-after-death: false\n\n# Should players with permissions be able to join and quit silently?\n# You can control this with 'essentials.silentjoin' and 'essentials.silentquit' permissions if it is enabled.\n# In addition, people with 'essentials.silentjoin.vanish' will be vanished upon joining.\nallow-silent-join-quit: false\n\n# You can set custom join and quit messages here. Set this to \"none\" to use the default Minecraft message,\n# or set this to \"\" to hide the message entirely.\n#\n# Available placeholders:\n# {PLAYER} - The player's display name.\n# {USERNAME} - The player's username.\n# {PREFIX} - The player's prefix.\n# {SUFFIX} - The player's suffix.\n# {ONLINE} - The number of players online.\n# {UNIQUE} - The number of unique players to join the server.\n# {UPTIME} - The amount of time the server has been online.\ncustom-join-message: \"none\"\ncustom-quit-message: \"none\"\n\n# You can set a custom join message for players who join with an updated username here.\n# This message will only be used if a player has joined before and has since changed their username.\n# This will be displayed INSTEAD OF 'custom-join-message' above, so if you intend to keep them similar, make sure they match.\n# Set this to \"none\" to use the 'custom-join-message' setting for every join.\n#\n# Available placeholders:\n# {PLAYER} - The player's display name.\n# {USERNAME} - The player's username.\n# {OLDUSERNAME} - The player's old username.\n# {PREFIX} - The player's prefix.\n# {SUFFIX} - The player's suffix.\n# {ONLINE} - The number of players online.\n# {UNIQUE} - The number of unique players to join the server.\n# {UPTIME} - The amount of time the server has been online.\ncustom-new-username-message: \"none\"\n\n# Should Essentials override the vanilla \"Server Full\" message with its own from the language file?\n# Set to false to keep the vanilla message.\nuse-custom-server-full-message: true\n\n# Should Essentials override the vanilla \"You are not whitelisted on this server\" message with its own from the language file?\n# Set to false to keep the vanilla message.\nuse-custom-whitelist-message: true\n\n# You can disable join and quit messages when the player count reaches a certain limit.\n# When the player count is below this number, join/quit messages will always be shown.\n# Set this to -1 to always show join and quit messages regardless of player count.\nhide-join-quit-messages-above: -1\n\n# Add worlds to this list if you want to automatically disable god mode there.\nno-god-in-worlds:\n  #- world_nether\n\n# Set to true to enable per-world permissions for teleporting between worlds with Essentials commands.\n# This applies to /world, /back, /tp[a|o|here|all] but not warps.\n# Give someone permission to teleport to a world with 'essentials.worlds.<worldname>'.\n# This does not affect the /home command; use 'world-home-permissions' below.\nworld-teleport-permissions: false\n\n# The number of items given if the quantity parameter is left out in /item or /give.\n# If this number is below 1, the maximum stack size is given. If 'oversized-stacksize' below\n# is not changed, any number higher than the maximum stack size results in multiple stacks.\ndefault-stack-size: -1\n\n# Oversized stacks are stacks that ignore the normal max stack size.\n# They can be obtained using /give and /item if the player has the 'essentials.oversizedstacks' permission.\n# How many items should be in an oversized stack?\noversized-stacksize: 64\n\n# Allow repairing enchanted weapons and armor.\n# If you set this to false, you can still allow it for certain players\n# using the permission 'essentials.repair.enchanted'.\nrepair-enchanted: true\n\n# Allow \"unsafe\" enchantments in kits and item spawning.\n# WARNING: Mixing and over-leveling some enchantments can cause issues with clients, servers, and plugins.\nunsafe-enchantments: false\n\n# The maximum distance in blocks from the player that the /tree and /bigtree commands can spawn trees.\ntree-command-range-limit: 300\n\n# Should Essentials keep track of a player's previous location for /back in the teleport listener?\n# If you set this to true, any plugin that uses teleport will have the previous location registered.\nregister-back-in-listener: false\n\n# The delay, in seconds, before people can cause attack damage after logging in.\n# This prevents players from exploiting the temporary invulnerability they receive upon joining.\nlogin-attack-delay: 5\n\n# Set the max walk and fly speeds to any value ranging from 0.1 to 1.0.\n# Note: These values act as ratios to the in-game speed levels, which range from 0 to 10.\n# For example, if the maximum speed is set to 0.8 and a player uses '/speed 10', their actual speed will be 0.8.\nmax-walk-speed: 0.8\nmax-fly-speed: 0.8\n\n# Set the maximum amount of mail that can be sent within a minute.\nmails-per-minute: 1000\n\n# Set the maximum duration, in seconds, that /mute can be applied for.\n# Set to -1 to disable the limit. Players with the 'essentials.mute.unlimited' permission can bypass this restriction.\nmax-mute-time: -1\n\n# Set the maximum duration, in seconds, that /tempban can be applied for.\n# Set to -1 to disable the limit. Players with the 'essentials.tempban.unlimited' permission can bypass this restriction.\nmax-tempban-time: -1\n\n# Changes the default /reply functionality. This can be changed on a per-player basis using /rtoggle.\n# If true, /r goes to the person you messaged last, otherwise the first person that messaged you.\n# If false, /r goes to the last person that messaged you.\nlast-message-reply-recipient: true\n\n# If 'last-message-reply-recipient' is enabled for a particular player,\n# this specifies the duration, in seconds, that would need to elapse for the\n# reply recipient to update when receiving a message.\n# 180 seconds = 3 minutes\nlast-message-reply-recipient-timeout: 180\n\n# Changes the default /reply functionality.\n# If true, /reply will not check if the person you're replying to is vanished.\n# If false, players will not be able to /reply to vanished players they cannot see.\nlast-message-reply-vanished: false\n\n# Toggles whether left clicking mobs with a milk bucket turns them into a baby.\nmilk-bucket-easter-egg: true\n\n# Toggles whether the fly status message should be sent to players on join.\nsend-fly-enable-on-join: true\n\n# Set to true to enable per-world permissions for setting the time of individual worlds with Essentials commands.\n# This applies to the /time, /day, and /night commands.\n# Give someone permission to set time in a world with 'essentials.time.world.<worldname>'.\nworld-time-permissions: false\n\n# Specify cooldowns for both Essentials commands and external commands.\n# Commands do not start with a forward slash (/). For example, instead of '/msg', write 'msg'.\n#\n# Wildcards are supported. For example,\n# - '*i*': 50\n# adds a 50-second cooldown to all commands that include the letter \"i\".\n#\n# Essentials supports regex by starting the command with a caret (^).\n# For example, to target commands starting with \"ban\" but not \"banip\", use:\n#  '^ban([^ip])( .*)?': 60 # 60-second /ban cooldown\n# Note: If you have a command that starts with ^, escape it using a backslash (\\). E.g., \\^command: 123\ncommand-cooldowns:\n  #feed: 100 # 100-second cooldown on /feed command\n  #'*': 5 # 5-second cooldown on all commands\n\n# Whether command cooldowns should persist across server shutdowns.\ncommand-cooldown-persistence: true\n\n# Whether NPC balances should be included in balance ranking features like /balancetop.\n# NPC balances can include features like factions from the FactionsUUID plugin.\nnpcs-in-balance-ranking: false\n\n# Allow bulk buying and selling with signs while the player is sneaking.\n# This is useful when a sign buys or sells one item at a time and the player wants to sell many at once.\nallow-bulk-buy-sell: true\n\n# Allow selling items with custom names with the /sell command.\n# This can help prevent players from accidentally selling named items.\nallow-selling-named-items: false\n\n# The delay, in milliseconds, for displaying the MOTD to players on join.\n# This has no effect if the MOTD command or permission is disabled.\n# Set to -1 to disable the join MOTD entirely.\ndelay-motd: 0\n\n# A list of commands that should have their complementary confirm commands enabled by default.\n# This is empty by default. For the latest list of valid commands, refer to the latest source 'config.yml'.\ndefault-enabled-confirm-commands:\n  #- pay\n  #- clearinventory\n\n# Where should Essentials teleport players when they are freed from jail?\n# Set to 'back' to teleport them to their previous location before being jailed,\n# 'spawn' to send them to the spawnpoint, or 'off' to disable teleportation upon release.\nteleport-when-freed: back\n\n# Whether jail time should only be counted while the player is online.\n# If true, a jailed player's time will only decrement when they are online.\njail-online-time: false\n\n# Set the timeout, in seconds, for players to accept a teleport request before it is cancelled.\n# Set to 0 for no timeout.\ntpa-accept-cancellation: 120\n\n# The maximum number of simultaneous teleport requests that can be pending for any player.\n# Once past this threshold, old requests will instantly time out.\ntpa-max-requests: 5\n\n# Allow players to set hats by clicking on their helmet slot with an item.\nallow-direct-hat: true\n\n# Allow in-game players to specify a world when running /broadcastworld.\n# If false, running /broadcastworld in-game will always send a message to the player's current world.\n# This doesn't affect running the command from the console, where a world is always required.\nallow-world-in-broadcastworld: true\n\n# Should the usermap try to sanitize usernames before saving them?\n# You should only change this to false if you use Minecraft China.\nsafe-usermap-names: true\n\n# Should Essentials output logs when a command block executes a command?\n# Example: CommandBlock at <x>,<y>,<z> issued server command: /<command>\nlog-command-block-commands: true\n\n# Should Essentials output logs when console executes a command?\n# Example: CONSOLE issued server command: /<command>\nlog-console-commands: true\n\n# Set the maximum speed for projectiles spawned with /fireball.\nmax-projectile-speed: 8\n\n# Set the maximum amount of lore lines a user can set with the /itemlore command.\n# Players with the 'essentials.itemlore.bypass' permission will be able to bypass this limit.\nmax-itemlore-lines: 10\n\n# Should Essentials check for updates?\n# If set to true, Essentials will show notifications when a new version is available.\n# This uses the public GitHub API and no identifying information is sent or stored.\nupdate-check: true\n\n############################################################\n# +------------------------------------------------------+ #\n# |                        Homes                         | #\n# +------------------------------------------------------+ #\n############################################################\n\n# Allows people to set their bed during the day.\n# This setting has no effect in Minecraft 1.15+, as Minecraft will always allow the player to set their bed location during the day.\nupdate-bed-at-daytime: true\n\n# Set to true to enable per-world permissions for using homes to teleport between worlds.\n# This applies to the /home command only.\n# Give someone permission to teleport to a world with 'essentials.worlds.<worldname>'.\nworld-home-permissions: false\n\n# Allow players to have multiple homes.\n# Players need 'essentials.sethome.multiple' before they can have more than 1 home.\n# You can set the default number of multiple homes using the 'default' rank below.\n# To remove the home limit entirely, give people 'essentials.sethome.multiple.unlimited'.\n#\n# To grant different home amounts to different people, you need to define a \"home rank\" below.\n# Once created, give the matching permission: 'essentials.sethome.multiple.<home_rank>'.\n# Note: The \"home ranks\" defined below do not need to match your permissions plugin's group names.\n#\n# In this example, someone with 'essentials.sethome.multiple' and 'essentials.sethome.multiple.vip' will have 5 homes.\n# Remember, they must have BOTH permission nodes in order to be able to set multiple homes.\n# For more information, visit https://wiki.ess3.net/wiki/Multihome\nsethome-multiple:\n  default: 3\n  vip: 5\n  staff: 10\n\n# Controls whether players need the permission 'essentials.home.compass' in order to point\n# the player's compass toward their first home.\n# Leaving this as false will retain Essentials' original behavior, which is to always\n# change the compass' direction to point toward the player's first home.\ncompass-towards-home-perm: false\n\n# If no home is set, would you like to send the player to spawn?\n# If set to false, players will not be teleported when they run /home without first setting a home.\nspawn-if-no-home: true\n\n# Should players be asked to provide confirmation for homes they attempt to overwrite?\nconfirm-home-overwrite: false\n\n############################################################\n# +------------------------------------------------------+ #\n# |                       Economy                        | #\n# +------------------------------------------------------+ #\n############################################################\n\n# For more information, visit https://wiki.ess3.net/wiki/Essentials_Economy\n\n# You can control the values of items that are sold to the server by using the /setworth command and 'worth.yml'.\n\n# Defines the balance new players start with.\nstarting-balance: 0\n\n# Defines the cost to use the given commands PER USE.\n# Some commands like /repair have sub-costs. Check the wiki for more information.\ncommand-costs:\n  # To make /example cost $1000 PER USE:\n  #example: 1000\n  # To make '/kit tools' cost $1500 PER USE:\n  #kit-tools: 1500\n\n# Set this to a currency symbol you want to use.\n# Remember, if you want to use special characters in this document, such as accented letters,\n# you MUST save the file as UTF-8, not ANSI.\ncurrency-symbol: '$'\n\n# Enable this to make the currency symbol appear at the end of the amount rather than at the start.\n# For example, the euro symbol typically appears after the current amount.\ncurrency-symbol-suffix: false\n\n# Set the maximum amount of money a player can have.\n# Note: Extremely large numbers may have unintended consequences.\nmax-money: 10000000000000\n\n# Set the minimum amount of money a player can have (must be greater than the negative value of max-money).\n# Setting this to 0 will disable overdrafts/loans completely.\n# Players need 'essentials.eco.loan' permission to have a negative balance.\nmin-money: -10000\n\n# Enable this to log all interactions with buy/sell/trade signs and the sell command.\neconomy-log-enabled: false\n\n# Enable this to replace usernames with UUIDs in the trade.log file.\n# If this is false, usernames will be used instead of UUIDs.\neconomy-log-uuids: false\n\n# Enable this to also log all transactions from other plugins through Vault.\n# This can cause the economy log to fill up quickly so it should only be enabled for testing purposes!\neconomy-log-update-enabled: false\n\n# The minimum acceptable amount to be used in /pay.\nminimum-pay-amount: 0.001\n\n# Enable this to block players who try to /pay someone who is ignoring them.\npay-excludes-ignore-list: false\n\n# Whether players with a balance of $0 or less should be shown in the balance top list.\n# Setting this to false will hide balances with $0 or less.\n# Note: After reloading the config, run '/baltop force' for changes to take effect.\nshow-zero-baltop: true\n\n# Requirements that players must meet to have their name shown in the balance top list.\n# Playtime is measured in seconds.\nbaltop-requirements:\n  minimum-balance: 0\n  minimum-playtime: 0\n\n# Limit the number of cached balance top entries.\n# Recommended for servers with a large number of players, as it reduces memory usage.\n# Set to -1 to disable the limit.\nbaltop-entry-limit: -1\n\n# The format of currency, excluding symbols. For symbol configuration, see 'currency-symbol-format-locale' below.\n#\n# \"#,##0.00\" is how the majority of countries display currency.\n#currency-format: \"#,##0.00\"\n\n# Format currency symbols. Some locales use , and . interchangeably.\n# Certain formats may not display correctly in-game due to Minecraft font rendering issues.\n#\n# Example locales:\n#  - de-DE for 1.234,50\n#  - en-US for 1,234.50\n#  - fr-CH for 1'234,50\n#\n# Or see https://www.iban.com/country-codes for all Alpha-2 country codes.\n#currency-symbol-format-locale: en-US\n\n# Allow players to receive multipliers for items sold with /sell or the sell sign.\n# You can set the default multiplier using the 'default' rank below.\n#\n# To grant different multipliers to different people, you need to define a \"multiplier rank\" below.\n# Once created, give the matching permission: 'essentials.sell.multiplier.<multiplier_rank>'.\n# Note: The \"multiplier ranks\" defined below do not need to match your permissions plugin's group names.\nsell-multipliers:\n  default: 1.0\n  double: 2.0\n  triple: 3.0\n\n############################################################\n# +------------------------------------------------------+ #\n# |                         Help                         | #\n# +------------------------------------------------------+ #\n############################################################\n\n# Show other plugins' commands in the Essentials help list.\nnon-ess-in-help: true\n\n# Hide plugins that players do not have permission to use.\n# You can override this by adding the 'essentials.help.<plugin>' permission to a player or group.\n# Players with 'essentials.*' or '*' will see all help regardless.\n# You can also use negative permissions to remove access to a specific plugin's help if this is enabled.\nhide-permissionless-help: true\n\n############################################################\n# +------------------------------------------------------+ #\n# |                   EssentialsX Chat                   | #\n# +------------------------------------------------------+ #\n############################################################\n\n# You need to install the EssentialsX Chat module for this section to work.\n# See https://essentialsx.net/wiki/Module-Breakdown.html for more information.\n\nchat:\n\n  # If Essentials Chat is installed, this sets how many blocks a player's chat will travel. Set to 0 for global chat.\n  # Players with 'essentials.chat.spy' will see everything, regardless of this setting.\n  # Players with 'essentials.chat.shout' can override this by prefixing their message with an exclamation mark (!).\n  # Players with 'essentials.chat.question' can override this by prefixing their message with a question mark (?).\n  # You can add command costs for shout/question by adding 'chat-shout' and 'chat-question' to the 'command-costs' section above.\n  radius: 0\n\n  # Chat formatting can be configured in two ways:\n  #  - A standard format for all chat ('format' section)\n  #  - Group-specific chat formats for extra variation ('group-formats' section)\n  #\n  # You can use permissions to control whether players can use formatting codes in their chat messages.\n  # See https://essentialsx.net/wiki/Color-Permissions.html for more information.\n  #\n  # You can also specify a sub-format for each chat type.\n  # For more information on chat formatting, visit the wiki: https://wiki.ess3.net/wiki/Chat_Formatting#Chat_Formatting\n  #\n  # Available placeholders:\n  # {MESSAGE} - The content of the chat message.\n  # {USERNAME} - The sender's username.\n  # {DISPLAYNAME} - The sender's display name.\n  # {NICKNAME} - The sender's Essentials nickname. If the sender has no nickname, the username is shown.\n  # {PREFIX} - The sender's prefix, supplied by a permissions plugin.\n  # {SUFFIX} - The sender's suffix, supplied by a permissions plugin.\n  # {GROUP} - The sender's primary group name, supplied by a permissions plugin.\n  # {WORLD} - The world alias of the sender's current world. See the world-aliases section below for details.\n  # {WORLDNAME} - The full name of the sender's current world.\n  # {SHORTWORLDNAME} - The first character of the sender's current world.\n  # {TEAMNAME} - The sender's scoreboard team name.\n  # {TEAMPREFIX} - The sender's scoreboard team prefix.\n  # {TEAMSUFFIX} - The sender's scoreboard team suffix.\n  #\n  # Note: The {DISPLAYNAME} placeholder includes {PREFIX} and {SUFFIX} by default.\n  # Using these together may result in double prefixes/suffixes in chat.\n\n  format: '<{DISPLAYNAME}> {MESSAGE}'\n  #format: '&7[{GROUP}]&r {DISPLAYNAME}&7:&r {MESSAGE}'\n  #format: '&7{PREFIX}&r {NICKNAME}&r &7{SUFFIX}&r: {MESSAGE}'\n\n  # You can also specify a format for each type of chat.\n  #format:\n  #  normal: '{WORLDNAME} {DISPLAYNAME}&7:&r {MESSAGE}'\n  #  question: '{WORLDNAME} &4{DISPLAYNAME}&7:&r {MESSAGE}'\n  #  shout: '{WORLDNAME} &c[{GROUP}]&r &4{DISPLAYNAME}&7:&c {MESSAGE}'\n\n  # You can also specify a format for each group.\n  # If using group formats, remove the # to activate the setting.\n  # Note: Group names are case-sensitive, so you must match them up with your permissions plugin.\n  # Note: If a LuckPerms group display name (alias) is set, you must use it instead of the original group name.\n  group-formats:\n    #default: '{WORLDNAME} {DISPLAYNAME}&7:&r {MESSAGE}'\n    #admins: '{WORLDNAME} &c[{GROUP}]&r {DISPLAYNAME}&7:&c {MESSAGE}'\n\n    # You can also specify a format for each type of chat for each group.\n    #admins:\n    #  question: '{WORLDNAME} &4{DISPLAYNAME}&7:&r {MESSAGE}'\n    #  shout: '{WORLDNAME} &c[{GROUP}]&r &4{DISPLAYNAME}&7:&c {MESSAGE}'\n\n  # World aliases allow you to replace the world name with something different in the chat format.\n  # If using world aliases, remove the # to activate the setting.\n  world-aliases:\n    #plots: \"&dP&r\"\n    #creative: \"&eC&r\"\n\n  # Whether players should be placed into shout mode by default.\n  shout-default: false\n\n  # Whether a player's shout mode should persist across restarts.\n  persist-shout: false\n\n  # Whether chat questions should be enabled.\n  question-enabled: true\n\n  # Whether Essentials should use Paper's modern chat event system in 1.16.5+.\n  # This is required for modern chat features such as hover events and click events.\n  # If you're experiencing issues with other plugins that use the chat event system, you can disable this.\n  # You must restart your server after changing this setting.\n  paper-chat-events: true\n\n############################################################\n# +------------------------------------------------------+ #\n# |                  EssentialsX Protect                 | #\n# +------------------------------------------------------+ #\n############################################################\n\n# You need to install the EssentialsX Protect module for this section to work.\n# See https://essentialsx.net/wiki/Module-Breakdown.html for more information.\n\nprotect:\n\n  # General physics/behavior modifications. Set these to true to disable behaviors.\n  prevent:\n    lava-flow: false\n    water-flow: false\n    water-bucket-flow: false\n    fire-spread: true\n    lava-fire-spread: true\n    lava-itemdamage: false\n    flint-fire: false\n    lightning-fire-spread: true\n    portal-creation: false\n    tnt-explosion: false\n    tnt-playerdamage: false\n    tnt-itemdamage: false\n    tnt-minecart-explosion: false\n    tnt-minecart-playerdamage: false\n    tnt-minecart-itemdamage: false\n    fireball-explosion: false\n    fireball-fire: false\n    fireball-playerdamage: false\n    fireball-itemdamage: false\n    windcharge-explosion: false\n    witherskull-explosion: false\n    witherskull-playerdamage: false\n    witherskull-itemdamage: false\n    wither-spawnexplosion: false\n    wither-blockreplace: false\n    creeper-explosion: false\n    creeper-playerdamage: false\n    creeper-itemdamage: false\n    creeper-blockdamage: false\n    ender-crystal-explosion: false\n    enderdragon-blockdamage: true\n    enderman-pickup: false\n    villager-death: false\n    bed-explosion: false\n    respawn-anchor-explosion: false\n    # Prevent monsters from following players.\n    # The permission 'essentials.protect.entitytarget.bypass' disables this.\n    entitytarget: false\n    # Prevent zombies from breaking down doors.\n    zombie-door-break: false\n    # Prevent ravagers from stealing blocks.\n    ravager-thief: false\n    # Prevent sheep from turning grass into dirt.\n    sheep-eat-grass: false\n    transformation:\n      # Prevent creepers from becoming charged when struck by lightning.\n      charged-creeper: false\n      # Prevent villagers from becoming zombie villagers.\n      zombie-villager: false\n      # Prevent zombie villagers from being cured.\n      villager: false\n      # Prevent villagers from becoming witches when struck by lightning.\n      witch: false\n      # Prevent pigs from becoming zombified piglins when struck by lightning.\n      zombie-pigman: false\n      # Prevent zombies from turning into drowneds, and husks from turning into zombies.\n      drowned: false\n      # Prevent mooshrooms from changing color when struck by lightning.\n      mooshroom: false\n    # Prevent the spawning of creatures. If a creature is missing, you can add it following the format below.\n    spawn:\n      creeper: false\n      skeleton: false\n      spider: false\n      giant: false\n      zombie: false\n      slime: false\n      ghast: false\n      pig_zombie: false\n      enderman: false\n      cave_spider: false\n      silverfish: false\n      blaze: false\n      magma_cube: false\n      ender_dragon: false\n      pig: false\n      sheep: false\n      cow: false\n      chicken: false\n      squid: false\n      wolf: false\n      mushroom_cow: false\n      snowman: false\n      ocelot: false\n      iron_golem: false\n      villager: false\n      wither: false\n      bat: false\n      witch: false\n      horse: false\n      phantom: false\n\n  # The maximum height a creeper can explode. -1 allows them to explode everywhere.\n  # Set 'creeper-explosion' above to true if you want to disable creeper explosions completely.\n  creeper:\n    max-height: -1\n\n  # Disable various default physics/behaviors.\n  disable:\n    # Should fall damage be disabled?\n    fall: false\n\n    # Should PvP be disabled?\n    # Players with the 'essentials.protect.pvp' permission will still be able to attack each other if this is set to true.\n    # However, they will be unable to attack players without the permission node.\n    pvp: false\n\n    # Should drowning damage be disabled?\n    drown: false\n\n    # Should suffocation in blocks be disabled?\n    suffocate: false\n\n    # Should damage by lava be disabled?\n    # Items that fall into lava will still burn to a crisp. ;)\n    lavadmg: false\n\n    # Should projectile damage, such as from arrows, be disabled?\n    projectiles: false\n\n    # Should contact damage be disabled?\n    # This includes touching cacti, dripstone, berry bushes, etc.\n    contactdmg: false\n\n    # Burn, baby, burn! Should fire damage be disabled?\n    firedmg: false\n\n    # Should the damage from being hit by lightning be disabled?\n    lightning: false\n\n    # Should wither damage be disabled?\n    wither: false\n\n    # Should these types of weather be disabled?\n    weather:\n      storm: false\n      thunder: false\n      lightning: false\n\n############################################################\n# +------------------------------------------------------+ #\n# |                 EssentialsX AntiBuild                | #\n# +------------------------------------------------------+ #\n############################################################\n\n  # You need to install the EssentialsX AntiBuild module for this section to work.\n  # See https://essentialsx.net/wiki/Module-Breakdown.html and https://wiki.ess3.net/wiki/AntiBuild for more information.\n\n    # Should building be disabled for those without the 'essentials.build' permission?\n    # Setting this to false means Essentials AntiBuild will never prevent players from building.\n    build: true\n\n    # Should people without the 'essentials.build' permission be prevented from using items?\n    # Setting this to false means Essentials AntiBuild will never prevent players from using items.\n    use: true\n\n    # Should Essentials message people when they are not allowed to build?\n    warn-on-build-disallow: true\n\n  # For which block types would you like to be alerted?\n  # You can find a list of items at https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html\n  alert:\n    on-placement: LAVA,TNT,LAVA_BUCKET\n    on-use: LAVA_BUCKET\n    on-break:\n\n  blacklist:\n\n    # Which blocks should people be prevented from placing?\n    placement: LAVA,TNT,LAVA_BUCKET\n\n    # Which items should people be prevented from using?\n    usage: LAVA_BUCKET\n\n    # Which blocks should people be prevented from breaking?\n    break:\n\n    # Which blocks should not be moved by pistons?\n    piston:\n\n    # Which blocks should not be dispensed by dispensers?\n    dispenser:\n\n############################################################\n# +------------------------------------------------------+ #\n# |            EssentialsX Spawn + New Players           | #\n# +------------------------------------------------------+ #\n############################################################\n\n# You need to install the EssentialsX Spawn module for this section to work.\n# See https://essentialsx.net/wiki/Module-Breakdown.html for more information.\n\nnewbies:\n  # Should Essentials announce to the server when someone logs in for the first time?\n  # {DISPLAYNAME} will be replaced with the player name.\n  # Set to '' to disable.\n  #announce-format: ''\n  announce-format: '&dWelcome {DISPLAYNAME}&d to the server!'\n\n  # When players spawn for the first time, which spawnpoint should be used?\n  # Set to 'none' to use the spawnpoint of the world.\n  # Different spawn names can be set using '/setspawn <group>'.\n  spawnpoint: newbies\n\n  # Should players receive items on their first join?\n  # This kit will be given regardless of cost and permissions and won't trigger any kit delay (cooldown).\n  # Set to '' to disable.\n  #kit: ''\n  kit: tools\n\n# What priority should Essentials use for handling respawns?\n# Set this to 'none' if you want vanilla respawning behavior.\n# Set this to 'lowest' if you want world plugins to handle the respawning.\n# Set this to 'high' if you want Essentials Spawn to handle the respawning.\n# Set this to 'highest' if you want to force Essentials Spawn to handle the respawning.\n# Note: Changes will not apply until after the server is restarted.\nrespawn-listener-priority: high\n\n# What priority should Essentials use for handling spawning on joining the server?\n# See 'respawn-listener-priority' above for possible values.\n# Note: Changing this may impact or break 'spawn-on-join' functionality below.\n# Note: Changes will not apply until after the server is restarted.\nspawn-join-listener-priority: high\n\n# When players die, should they respawn at their first home or bed instead of the spawnpoint?\nrespawn-at-home: false\n\n# When players die, should they respawn at their bed instead of their first home or the spawnpoint?\n# The 'respawn-at-home' setting above must also be true for this to take effect.\nrespawn-at-home-bed: true\n\n# When players die, should Essentials respect their respawn anchors?\nrespawn-at-anchor: false\n\n# If configured, players will spawn at a random location instead of their spawnpoint.\n# This will override the newbies spawnpoint set above.\n#\n# The location must first be set using the /settpr command or in 'tpr.yml'.\n# After a tpr location is created, set the world name (or the name defined in 'tpr.yml') below.\nrandom-spawn-location: \"none\"\n\n# If configured, players will respawn at the random respawn location when they die.\n# See 'random-spawn-location' above for additional location information.\nrandom-respawn-location: \"none\"\n\n# Teleport all joining players to their spawnpoint.\nspawn-on-join: false\n# The following value of 'guests' states that all players in the 'guests' group will be teleported to spawn when joining.\n#spawn-on-join: guests\n# The following list value states that all players in the 'guests' or 'admin' groups will be teleported to spawn when joining.\n#spawn-on-join:\n#  - guests\n#  - admin\n\n# End of file <-- No seriously, you're done with configuration.\n",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "ops-name-color": {
+                "type": "string",
+                "default": "4",
+                "title": "Ops name color",
+                "description": "Color for operator names: use 0–9, a–f, a hex color such as #613e1d, or none to leave names unchanged.",
+                "x-section": "Names and appearance"
+              },
+              "nickname-prefix": {
+                "type": "string",
+                "default": "~",
+                "title": "Nickname prefix",
+                "description": "Text shown before nicknames so players can distinguish them from account names. The essentials.nick.hideprefix permission bypasses it.",
+                "x-section": "Names and appearance"
+              },
+              "max-nick-length": {
+                "type": "number",
+                "default": 16,
+                "title": "Max nick length",
+                "description": "Maximum nickname length, excluding the nickname prefix.",
+                "x-section": "Names and appearance"
+              },
+              "allowed-nicks-regex": {
+                "type": "string",
+                "default": "^[a-zA-Z_0-9§]+$",
+                "title": "Allowed nicks regex",
+                "description": "Regular expression that nicknames must match. The essentials.nick.allowunsafe permission bypasses this check.",
+                "x-section": "Names and appearance"
+              },
+              "nick-blacklist": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "Nick blacklist",
+                "description": "Blocked nickname phrases or regular expressions. Leave empty to allow all names that pass the other checks.",
+                "x-section": "Names and appearance",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "x-emptyType": "array"
+              },
+              "ignore-colors-in-max-nick-length": {
+                "type": "boolean",
+                "default": false,
+                "title": "Ignore colors in max nick length",
+                "description": "Count only visible characters when checking nickname length.",
+                "x-section": "Names and appearance"
+              },
+              "reset-nick-on-name-change": {
+                "type": "boolean",
+                "default": false,
+                "title": "Reset nick on name change",
+                "description": "Clear a saved nickname when the player changes their Minecraft account name.",
+                "x-section": "Names and appearance"
+              },
+              "hide-displayname-in-vanish": {
+                "type": "boolean",
+                "default": true,
+                "title": "Hide displayname in vanish",
+                "description": "Hide vanished players’ display names to avoid revealing that they are online.",
+                "x-section": "Names and appearance"
+              },
+              "change-displayname": {
+                "type": "boolean",
+                "default": true,
+                "title": "Change displayname",
+                "description": "Let EssentialsX manage player display names. Disable if another plugin owns them.",
+                "x-section": "Names and appearance"
+              },
+              "change-tab-complete-name": {
+                "type": "boolean",
+                "default": false,
+                "title": "Change tab complete name",
+                "description": "Suggest display names instead of account names in EssentialsX command completion.",
+                "x-section": "Names and appearance"
+              },
+              "teleport-safety": {
+                "type": "boolean",
+                "default": true,
+                "title": "Teleport safety",
+                "description": "Find a nearby safe destination when a teleport would be unsafe. Disable to cancel unsafe teleports instead.",
+                "x-section": "Teleportation"
+              },
+              "force-disable-teleport-safety": {
+                "type": "boolean",
+                "default": false,
+                "title": "Force disable teleport safety",
+                "description": "Allow unsafe destinations without a warning when teleport-safety is also enabled.",
+                "x-section": "Teleportation"
+              },
+              "force-safe-teleport-location": {
+                "type": "boolean",
+                "default": false,
+                "title": "Force safe teleport location",
+                "description": "Apply safe-location checks even to players in creative, adventure or god mode.",
+                "x-section": "Teleportation"
+              },
+              "is-water-safe": {
+                "type": "boolean",
+                "default": false,
+                "title": "Is water safe",
+                "description": "Allow water blocks as safe teleport destinations.",
+                "x-section": "Teleportation"
+              },
+              "teleport-passenger-dismount": {
+                "type": "boolean",
+                "default": true,
+                "title": "Teleport passenger dismount",
+                "description": "Remove passengers before teleporting. Disable to cancel teleports while carrying passengers.",
+                "x-section": "Teleportation"
+              },
+              "teleport-cooldown": {
+                "type": "number",
+                "default": 0,
+                "title": "Teleport cooldown",
+                "description": "Seconds players must wait between teleport commands.",
+                "x-section": "Teleportation"
+              },
+              "teleport-delay": {
+                "type": "number",
+                "default": 0,
+                "title": "Teleport delay",
+                "description": "Seconds before a teleport begins. Movement or damage during the wait cancels it.",
+                "x-section": "Teleportation"
+              },
+              "teleport-invulnerability": {
+                "type": "number",
+                "default": 4,
+                "title": "Teleport invulnerability",
+                "description": "Seconds after teleporting during which players cannot deal or receive PvP damage.",
+                "x-section": "Teleportation"
+              },
+              "teleport-to-center": {
+                "type": "boolean",
+                "default": true,
+                "title": "Teleport to center",
+                "description": "Place players at the center of the destination block.",
+                "x-section": "Teleportation"
+              },
+              "heal-cooldown": {
+                "type": "number",
+                "default": 60,
+                "title": "Heal cooldown",
+                "description": "Seconds between uses of /heal or /feed.",
+                "x-section": "Items and abilities"
+              },
+              "remove-effects-on-heal": {
+                "type": "boolean",
+                "default": true,
+                "title": "Remove effects on heal",
+                "description": "Clear potion effects when a player is healed.",
+                "x-section": "Items and abilities"
+              },
+              "near-radius": {
+                "type": "number",
+                "default": 200,
+                "title": "Near radius",
+                "description": "Default search distance in blocks for /near.",
+                "x-section": "Items and abilities"
+              },
+              "item-spawn-blacklist": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "Item spawn blacklist",
+                "description": "Comma-separated materials blocked from /item and /give, such as lava_bucket,tnt. Blank blocks nothing.",
+                "x-section": "Items and abilities",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-emptyType": "string"
+              },
+              "permission-based-item-spawn": {
+                "type": "boolean",
+                "default": false,
+                "title": "Permission based item spawn",
+                "description": "Use item permissions instead of the item spawn blacklist.",
+                "x-section": "Items and abilities"
+              },
+              "spawnmob-limit": {
+                "type": "number",
+                "default": 10,
+                "title": "Spawnmob limit",
+                "description": "Maximum entities spawned by one /spawnmob command.",
+                "x-section": "Items and abilities"
+              },
+              "warn-on-smite": {
+                "type": "boolean",
+                "default": true,
+                "title": "Warn on smite",
+                "description": "Notify a player when /lightning strikes them.",
+                "x-section": "Items and abilities"
+              },
+              "drop-items-if-full": {
+                "type": "boolean",
+                "default": false,
+                "title": "Drop items if full",
+                "description": "Drop granted items at the player’s feet when their inventory is full.",
+                "x-section": "Items and abilities"
+              },
+              "notify-no-new-mail": {
+                "type": "boolean",
+                "default": true,
+                "title": "Notify no new mail",
+                "description": "Tell players when they have no unread mail.",
+                "x-section": "Messages and moderation"
+              },
+              "notify-player-of-mail-cooldown": {
+                "type": "number",
+                "default": 60,
+                "title": "Notify player of mail cooldown",
+                "description": "Minimum seconds between notifications about unread mail.",
+                "x-section": "Messages and moderation"
+              },
+              "overridden-commands": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "Overridden commands",
+                "description": "Commands EssentialsX should try to retain when another plugin registers the same name. Use server command aliases for guaranteed routing.",
+                "x-section": "Commands and permissions",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "x-emptyType": "array"
+              },
+              "disabled-commands": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "Disabled commands",
+                "description": "EssentialsX commands to disable. Enter command names without a leading slash.",
+                "x-section": "Commands and permissions",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "x-emptyType": "array"
+              },
+              "verbose-command-usages": {
+                "type": "boolean",
+                "default": true,
+                "title": "Verbose command usages",
+                "description": "Show detailed command usage instead of one condensed usage message.",
+                "x-section": "Commands and permissions"
+              },
+              "socialspy-commands": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "default": "action"
+                },
+                "default": [
+                  "action",
+                  "describe",
+                  "eaction",
+                  "edescribe",
+                  "email",
+                  "eme",
+                  "emsg",
+                  "er",
+                  "ereply",
+                  "etell",
+                  "ewhisper",
+                  "m",
+                  "mail",
+                  "msg",
+                  "pm",
+                  "r",
+                  "reply",
+                  "t",
+                  "tell",
+                  "w",
+                  "whisper"
+                ],
+                "title": "Socialspy commands",
+                "description": "Commands monitored by SocialSpy. Enter * to monitor all commands.",
+                "x-section": "Messages and moderation"
+              },
+              "socialspy-listen-muted-players": {
+                "type": "boolean",
+                "default": true,
+                "title": "Socialspy listen muted players",
+                "description": "Include muted players’ messages in SocialSpy and mark them as muted.",
+                "x-section": "Messages and moderation"
+              },
+              "socialspy-messages": {
+                "type": "boolean",
+                "default": true,
+                "title": "Socialspy messages",
+                "description": "Monitor private messages as well as the configured SocialSpy commands.",
+                "x-section": "Messages and moderation"
+              },
+              "socialspy-uses-displaynames": {
+                "type": "boolean",
+                "default": true,
+                "title": "Socialspy uses displaynames",
+                "description": "Show formatted display names in SocialSpy instead of account names.",
+                "x-section": "Messages and moderation"
+              },
+              "world-change-fly-reset": {
+                "type": "boolean",
+                "default": true,
+                "title": "World change fly reset",
+                "description": "Recheck flight permission when changing worlds and disable flight when it is not allowed.",
+                "x-section": "Items and abilities"
+              },
+              "world-change-preserve-flying": {
+                "type": "boolean",
+                "default": true,
+                "title": "World change preserve flying",
+                "description": "Keep permitted flight active across world changes on Minecraft 1.17 and later.",
+                "x-section": "Items and abilities"
+              },
+              "gamemode-change-preserve-flying": {
+                "type": "boolean",
+                "default": false,
+                "title": "Gamemode change preserve flying",
+                "description": "Keep permitted flight active when changing game mode.",
+                "x-section": "Items and abilities"
+              },
+              "world-change-speed-reset": {
+                "type": "boolean",
+                "default": true,
+                "title": "World change speed reset",
+                "description": "Reapply speed permissions and configured speed limits when changing worlds.",
+                "x-section": "Items and abilities"
+              },
+              "mute-commands": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "default": "f"
+                },
+                "default": [
+                  "f",
+                  "kittycannon"
+                ],
+                "title": "Mute commands",
+                "description": "Additional root commands blocked while muted. EssentialsX private messaging is already blocked; * blocks every command.",
+                "x-section": "Messages and moderation"
+              },
+              "player-commands": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "default": "afk"
+                },
+                "default": [
+                  "afk",
+                  "afk.auto",
+                  "back",
+                  "back.ondeath",
+                  "balance",
+                  "balance.others",
+                  "balancetop",
+                  "build",
+                  "chat.color",
+                  "chat.format",
+                  "chat.shout",
+                  "chat.question",
+                  "clearinventory",
+                  "compass",
+                  "depth",
+                  "delhome",
+                  "getpos",
+                  "geoip.show",
+                  "help",
+                  "helpop",
+                  "home",
+                  "home.others",
+                  "ignore",
+                  "info",
+                  "itemdb",
+                  "kit",
+                  "kits.tools",
+                  "list",
+                  "mail",
+                  "mail.send",
+                  "me",
+                  "motd",
+                  "msg",
+                  "msg.color",
+                  "nick",
+                  "near",
+                  "pay",
+                  "ping",
+                  "protect",
+                  "r",
+                  "rules",
+                  "renamehome",
+                  "realname",
+                  "seen",
+                  "sell",
+                  "sethome",
+                  "setxmpp",
+                  "signs.create.protection",
+                  "signs.create.trade",
+                  "signs.break.protection",
+                  "signs.break.trade",
+                  "signs.use.balance",
+                  "signs.use.buy",
+                  "signs.use.disposal",
+                  "signs.use.enchant",
+                  "signs.use.free",
+                  "signs.use.gamemode",
+                  "signs.use.heal",
+                  "signs.use.info",
+                  "signs.use.kit",
+                  "signs.use.mail",
+                  "signs.use.protection",
+                  "signs.use.repair",
+                  "signs.use.sell",
+                  "signs.use.time",
+                  "signs.use.trade",
+                  "signs.use.warp",
+                  "signs.use.weather",
+                  "spawn",
+                  "suicide",
+                  "time",
+                  "tpa",
+                  "tpaccept",
+                  "tpahere",
+                  "tpdeny",
+                  "warp",
+                  "warp.list",
+                  "world",
+                  "worth",
+                  "xmpp"
+                ],
+                "title": "Player commands",
+                "description": "Permissions granted by EssentialsX’s built-in permission system, without the essentials. prefix. Requires use-bukkit-permissions to be disabled.",
+                "x-section": "Commands and permissions"
+              },
+              "use-bukkit-permissions": {
+                "type": "boolean",
+                "default": true,
+                "title": "Use bukkit permissions",
+                "description": "Use Bukkit’s permissions system. Disable only when using the built-in player-commands list.",
+                "x-section": "Commands and permissions"
+              },
+              "skip-used-one-time-kits-from-kit-list": {
+                "type": "boolean",
+                "default": false,
+                "title": "Skip used one time kits from kit list",
+                "description": "Hide one-use kits from /kit list after a player has claimed them.",
+                "x-section": "Kits and signs"
+              },
+              "kit-auto-equip": {
+                "type": "boolean",
+                "default": false,
+                "title": "Kit auto equip",
+                "description": "Equip armor from a kit into empty armor slots.",
+                "x-section": "Kits and signs"
+              },
+              "pastebin-createkit": {
+                "type": "boolean",
+                "default": false,
+                "title": "Pastebin createkit",
+                "description": "Use an external paste service for /createkit output instead of writing directly to kits.yml.",
+                "x-section": "Kits and signs"
+              },
+              "use-nbt-serialization-in-createkit": {
+                "type": "boolean",
+                "default": false,
+                "title": "Use nbt serialization in createkit",
+                "description": "Store kit items with NBT serialization to retain item data. Serialized items depend on compatible server versions.",
+                "x-section": "Kits and signs"
+              },
+              "enabledSigns": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "EnabledSigns",
+                "description": "EssentialsX sign types players may use, such as buy, sell or warp. An empty list disables these sign types.",
+                "x-section": "Kits and signs",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "x-emptyType": "array"
+              },
+              "sign-use-per-second": {
+                "type": "number",
+                "default": 4,
+                "title": "Sign use per second",
+                "description": "Maximum interactions with EssentialsX signs per player per second.",
+                "x-section": "Kits and signs"
+              },
+              "allow-old-id-signs": {
+                "type": "boolean",
+                "default": false,
+                "title": "Allow old id signs",
+                "description": "Allow existing signs using legacy numeric item IDs on Minecraft 1.13 and later.",
+                "x-section": "Kits and signs"
+              },
+              "unprotected-sign-names": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "Unprotected sign names",
+                "description": "Sign types EssentialsX should leave unprotected so another plugin can manage them.",
+                "x-section": "Kits and signs",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "x-emptyType": "array"
+              },
+              "backup": {
+                "type": "object",
+                "properties": {
+                  "interval": {
+                    "type": "number",
+                    "default": 30,
+                    "title": "Interval",
+                    "description": "Minutes between scheduled backups."
+                  },
+                  "always-run": {
+                    "type": "boolean",
+                    "default": false,
+                    "title": "Always run",
+                    "description": "Run scheduled backups even when nobody is online."
+                  }
+                },
+                "additionalProperties": true,
+                "title": "Backup",
+                "description": "Run your configured backup script after saving worlds. A backup command must be configured before this feature can create backups.",
+                "x-section": "Server maintenance"
+              },
+              "per-warp-permission": {
+                "type": "boolean",
+                "default": false,
+                "title": "Per warp permission",
+                "description": "Require essentials.warps.<name> for each warp.",
+                "x-section": "Teleportation"
+              },
+              "list": {
+                "type": "object",
+                "properties": {
+                  "Admins": {
+                    "type": "string",
+                    "default": "owner admin",
+                    "title": "Admins",
+                    "description": "Groups shown under Admins in /list. Separate group names with spaces."
+                  }
+                },
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "title": "List",
+                "description": "Group players in /list. Values can be space-separated group names, a player-count limit, hidden, or * for all players.",
+                "x-section": "Names and appearance",
+                "x-yamlFallback": true
+              },
+              "real-names-on-list": {
+                "type": "boolean",
+                "default": false,
+                "title": "Real names on list",
+                "description": "Show account names alongside nicknames in /list.",
+                "x-section": "Names and appearance"
+              },
+              "debug": {
+                "type": "boolean",
+                "default": false,
+                "title": "Debug",
+                "description": "Write additional diagnostic details to the server console.",
+                "x-section": "Server maintenance"
+              },
+              "per-player-locale": {
+                "type": "boolean",
+                "default": false,
+                "title": "Per player locale",
+                "description": "Use each player’s client language when a translation is available.",
+                "x-section": "Messages and moderation"
+              },
+              "message-colors": {
+                "type": "object",
+                "properties": {
+                  "primary": {
+                    "type": "string",
+                    "default": "#ffaa00",
+                    "title": "Primary",
+                    "description": "Primary message color, as a supported color code or hex value."
+                  },
+                  "secondary": {
+                    "type": "string",
+                    "default": "#ff5555",
+                    "title": "Secondary",
+                    "description": "Secondary message color, as a supported color code or hex value."
+                  }
+                },
+                "additionalProperties": true,
+                "title": "Message colors",
+                "description": "Default colors used in EssentialsX messages. Individual message files may override them.",
+                "x-section": "Messages and moderation"
+              },
+              "remove-god-on-disconnect": {
+                "type": "boolean",
+                "default": false,
+                "title": "Remove god on disconnect",
+                "description": "Turn off god mode when a player disconnects.",
+                "x-section": "Items and abilities"
+              },
+              "auto-afk": {
+                "type": "number",
+                "default": 300,
+                "title": "Auto afk",
+                "description": "Seconds of inactivity before automatically marking a player AFK. Use -1 to disable; requires essentials.afk.auto.",
+                "x-section": "AFK and sleeping"
+              },
+              "auto-afk-timeout": {
+                "type": "number",
+                "default": -1,
+                "title": "Auto afk timeout",
+                "description": "Seconds AFK before kicking the player or running timeout commands. Use -1 to disable; exempt players are skipped.",
+                "x-section": "AFK and sleeping"
+              },
+              "afk-timeout-commands": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "Afk timeout commands",
+                "description": "Commands run instead of an AFK kick. Include one that kicks the player or ends AFK, otherwise these repeat every second. Supports {USERNAME} and {KICKTIME} in minutes.",
+                "x-section": "AFK and sleeping",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "x-emptyType": "array"
+              },
+              "freeze-afk-players": {
+                "type": "boolean",
+                "default": false,
+                "title": "Freeze afk players",
+                "description": "Freeze and temporarily protect AFK players. They must use /afk to become active again.",
+                "x-section": "AFK and sleeping"
+              },
+              "disable-item-pickup-while-afk": {
+                "type": "boolean",
+                "default": false,
+                "title": "Disable item pickup while afk",
+                "description": "Prevent AFK players from collecting dropped items.",
+                "x-section": "AFK and sleeping"
+              },
+              "cancel-afk-on-interact": {
+                "type": "boolean",
+                "default": true,
+                "title": "Cancel afk on interact",
+                "description": "Mark players active when they interact with the world.",
+                "x-section": "AFK and sleeping"
+              },
+              "cancel-afk-on-move": {
+                "type": "boolean",
+                "default": true,
+                "title": "Cancel afk on move",
+                "description": "Mark players active when they move.",
+                "x-section": "AFK and sleeping"
+              },
+              "cancel-afk-on-chat": {
+                "type": "boolean",
+                "default": true,
+                "title": "Cancel afk on chat",
+                "description": "Mark players active when they send a chat message.",
+                "x-section": "AFK and sleeping"
+              },
+              "cancel-afk-on-fish": {
+                "type": "boolean",
+                "default": true,
+                "title": "Cancel afk on fish",
+                "description": "Mark players active when they use a fishing rod.",
+                "x-section": "AFK and sleeping"
+              },
+              "sleep-ignores-afk-players": {
+                "type": "boolean",
+                "default": true,
+                "title": "Sleep ignores afk players",
+                "description": "Exclude AFK players from the sleeping requirement for skipping night.",
+                "x-section": "AFK and sleeping"
+              },
+              "sleep-ignores-vanished-player": {
+                "type": "boolean",
+                "default": true,
+                "title": "Sleep ignores vanished player",
+                "description": "Exclude vanished players from the sleeping requirement for skipping night.",
+                "x-section": "AFK and sleeping"
+              },
+              "afk-list-name": {
+                "type": "string",
+                "default": "none",
+                "title": "Afk list name",
+                "description": "Name shown in /list while AFK. Supports {USERNAME}, {PLAYER} and color codes; none leaves it unchanged.",
+                "x-section": "AFK and sleeping"
+              },
+              "broadcast-afk-message": {
+                "type": "boolean",
+                "default": true,
+                "title": "Broadcast afk message",
+                "description": "Announce AFK changes to everyone. Disable to notify only the affected player.",
+                "x-section": "AFK and sleeping"
+              },
+              "death-messages": {
+                "type": "boolean",
+                "default": true,
+                "title": "Death messages",
+                "description": "Show Minecraft death messages.",
+                "x-section": "Messages and moderation"
+              },
+              "vanishing-items-policy": {
+                "type": "string",
+                "default": "keep",
+                "title": "Vanishing items policy",
+                "description": "What happens to Curse of Vanishing items when a player with essentials.keepinv dies.",
+                "x-section": "Messages and moderation",
+                "enum": [
+                  "keep",
+                  "drop",
+                  "delete"
+                ]
+              },
+              "binding-items-policy": {
+                "type": "string",
+                "default": "keep",
+                "title": "Binding items policy",
+                "description": "What happens to Curse of Binding items when a player with essentials.keepinv dies.",
+                "x-section": "Messages and moderation",
+                "enum": [
+                  "keep",
+                  "drop",
+                  "delete"
+                ]
+              },
+              "send-info-after-death": {
+                "type": "boolean",
+                "default": false,
+                "title": "Send info after death",
+                "description": "Send players their death coordinates.",
+                "x-section": "Messages and moderation"
+              },
+              "allow-silent-join-quit": {
+                "type": "boolean",
+                "default": false,
+                "title": "Allow silent join quit",
+                "description": "Allow silent joins and quits through essentials.silentjoin and essentials.silentquit.",
+                "x-section": "Messages and moderation"
+              },
+              "custom-join-message": {
+                "type": "string",
+                "default": "none",
+                "title": "Custom join message",
+                "description": "Join message with placeholders such as {PLAYER} and {USERNAME}. Use none for Minecraft’s message or blank to hide it.",
+                "x-section": "Messages and moderation"
+              },
+              "custom-quit-message": {
+                "type": "string",
+                "default": "none",
+                "title": "Custom quit message",
+                "description": "Quit message with placeholders such as {PLAYER} and {USERNAME}. Use none for Minecraft’s message or blank to hide it.",
+                "x-section": "Messages and moderation"
+              },
+              "custom-new-username-message": {
+                "type": "string",
+                "default": "none",
+                "title": "Custom new username message",
+                "description": "Message for returning players with a changed username. Supports {OLDUSERNAME}; none uses the normal join message.",
+                "x-section": "Messages and moderation"
+              },
+              "use-custom-server-full-message": {
+                "type": "boolean",
+                "default": true,
+                "title": "Use custom server full message",
+                "description": "Use the EssentialsX translation for the server-full message.",
+                "x-section": "Messages and moderation"
+              },
+              "use-custom-whitelist-message": {
+                "type": "boolean",
+                "default": true,
+                "title": "Use custom whitelist message",
+                "description": "Use the EssentialsX translation for whitelist rejection messages.",
+                "x-section": "Messages and moderation"
+              },
+              "hide-join-quit-messages-above": {
+                "type": "number",
+                "default": -1,
+                "title": "Hide join quit messages above",
+                "description": "Hide join and quit messages once this player-count threshold is reached. Use -1 to always show them.",
+                "x-section": "Messages and moderation"
+              },
+              "no-god-in-worlds": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "No god in worlds",
+                "description": "Worlds where god mode is automatically disabled. Leave empty for no world restrictions.",
+                "x-section": "Items and abilities",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "x-emptyType": "array"
+              },
+              "world-teleport-permissions": {
+                "type": "boolean",
+                "default": false,
+                "title": "World teleport permissions",
+                "description": "Require essentials.worlds.<world> for cross-world teleport commands. Homes and warps use separate settings.",
+                "x-section": "Teleportation"
+              },
+              "default-stack-size": {
+                "type": "number",
+                "default": -1,
+                "title": "Default stack size",
+                "description": "Default quantity for /item and /give. Values below 1 use the material’s maximum stack size.",
+                "x-section": "Items and abilities"
+              },
+              "oversized-stacksize": {
+                "type": "number",
+                "default": 64,
+                "title": "Oversized stacksize",
+                "description": "Item count in oversized stacks for players with essentials.oversizedstacks.",
+                "x-section": "Items and abilities"
+              },
+              "repair-enchanted": {
+                "type": "boolean",
+                "default": true,
+                "title": "Repair enchanted",
+                "description": "Allow enchanted items to be repaired. When disabled, essentials.repair.enchanted can grant an exception.",
+                "x-section": "Items and abilities"
+              },
+              "unsafe-enchantments": {
+                "type": "boolean",
+                "default": false,
+                "title": "Unsafe enchantments",
+                "description": "Allow enchantments beyond normal limits in kits and spawned items; some combinations may behave incorrectly.",
+                "x-section": "Items and abilities"
+              },
+              "tree-command-range-limit": {
+                "type": "number",
+                "default": 300,
+                "title": "Tree command range limit",
+                "description": "Maximum distance in blocks for /tree and /bigtree targets.",
+                "x-section": "Items and abilities"
+              },
+              "register-back-in-listener": {
+                "type": "boolean",
+                "default": false,
+                "title": "Register back in listener",
+                "description": "Record teleports made by other plugins as destinations for /back.",
+                "x-section": "Teleportation"
+              },
+              "login-attack-delay": {
+                "type": "number",
+                "default": 5,
+                "title": "Login attack delay",
+                "description": "Seconds after joining before a player can damage others.",
+                "x-section": "Items and abilities"
+              },
+              "max-walk-speed": {
+                "type": "number",
+                "default": 0.8,
+                "title": "Max walk speed",
+                "description": "Maximum walking-speed ratio, from 0.1 to 1.0, for players without the bypass permission.",
+                "x-section": "Items and abilities"
+              },
+              "max-fly-speed": {
+                "type": "number",
+                "default": 0.8,
+                "title": "Max fly speed",
+                "description": "Maximum flying-speed ratio, from 0.1 to 1.0, for players without the bypass permission.",
+                "x-section": "Items and abilities"
+              },
+              "mails-per-minute": {
+                "type": "number",
+                "default": 1000,
+                "title": "Mails per minute",
+                "description": "Maximum mail messages a player may send per minute.",
+                "x-section": "Messages and moderation"
+              },
+              "max-mute-time": {
+                "type": "number",
+                "default": -1,
+                "title": "Max mute time",
+                "description": "Maximum /mute duration in seconds. Use -1 for unlimited; essentials.mute.unlimited bypasses this limit.",
+                "x-section": "Messages and moderation"
+              },
+              "max-tempban-time": {
+                "type": "number",
+                "default": -1,
+                "title": "Max tempban time",
+                "description": "Maximum /tempban duration in seconds. Use -1 for unlimited; essentials.tempban.unlimited bypasses this limit.",
+                "x-section": "Messages and moderation"
+              },
+              "last-message-reply-recipient": {
+                "type": "boolean",
+                "default": true,
+                "title": "Last message reply recipient",
+                "description": "Prefer the player you last messaged as the /reply recipient. Disable to reply to the last incoming sender.",
+                "x-section": "Messages and moderation"
+              },
+              "last-message-reply-recipient-timeout": {
+                "type": "number",
+                "default": 180,
+                "title": "Last message reply recipient timeout",
+                "description": "Seconds before an incoming message can change the preferred reply recipient.",
+                "x-section": "Messages and moderation"
+              },
+              "last-message-reply-vanished": {
+                "type": "boolean",
+                "default": false,
+                "title": "Last message reply vanished",
+                "description": "Allow /reply to reach vanished players the sender cannot see.",
+                "x-section": "Messages and moderation"
+              },
+              "milk-bucket-easter-egg": {
+                "type": "boolean",
+                "default": true,
+                "title": "Milk bucket easter egg",
+                "description": "Allow left-clicking a mob with a milk bucket to turn it into a baby.",
+                "x-section": "Items and abilities"
+              },
+              "send-fly-enable-on-join": {
+                "type": "boolean",
+                "default": true,
+                "title": "Send fly enable on join",
+                "description": "Tell players when flight is enabled as they join.",
+                "x-section": "Items and abilities"
+              },
+              "world-time-permissions": {
+                "type": "boolean",
+                "default": false,
+                "title": "World time permissions",
+                "description": "Require essentials.time.world.<world> when changing a world’s time.",
+                "x-section": "Items and abilities"
+              },
+              "command-cooldowns": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "Command cooldowns",
+                "description": "Cooldown in seconds per command, without /. Wildcards and patterns beginning with ^ are supported.",
+                "x-section": "Commands and permissions",
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": {
+                  "type": "number",
+                  "default": 0
+                },
+                "x-emptyType": "object",
+                "x-editor": {
+                  "collection": "map"
+                }
+              },
+              "command-cooldown-persistence": {
+                "type": "boolean",
+                "default": true,
+                "title": "Command cooldown persistence",
+                "description": "Keep command cooldowns across server restarts.",
+                "x-section": "Commands and permissions"
+              },
+              "npcs-in-balance-ranking": {
+                "type": "boolean",
+                "default": false,
+                "title": "Npcs in balance ranking",
+                "description": "Include NPC accounts, such as faction balances, in balance rankings.",
+                "x-section": "Economy"
+              },
+              "allow-bulk-buy-sell": {
+                "type": "boolean",
+                "default": true,
+                "title": "Allow bulk buy sell",
+                "description": "Allow sneaking players to buy or sell multiple items through signs.",
+                "x-section": "Economy"
+              },
+              "allow-selling-named-items": {
+                "type": "boolean",
+                "default": false,
+                "title": "Allow selling named items",
+                "description": "Allow /sell to sell custom-named items.",
+                "x-section": "Economy"
+              },
+              "delay-motd": {
+                "type": "number",
+                "default": 0,
+                "title": "Delay motd",
+                "description": "Delay in milliseconds before showing the join MOTD. Use -1 to disable the join MOTD.",
+                "x-section": "Messages and moderation"
+              },
+              "default-enabled-confirm-commands": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "Default enabled confirm commands",
+                "description": "Commands that require confirmation by default, such as pay or clearinventory.",
+                "x-section": "Commands and permissions",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "x-emptyType": "array"
+              },
+              "teleport-when-freed": {
+                "type": "string",
+                "default": "back",
+                "title": "Teleport when freed",
+                "description": "Where to send players released from jail: their previous location, spawn, or no teleport.",
+                "x-section": "Messages and moderation",
+                "enum": [
+                  "back",
+                  "spawn",
+                  "off"
+                ]
+              },
+              "jail-online-time": {
+                "type": "boolean",
+                "default": false,
+                "title": "Jail online time",
+                "description": "Count jail time only while the player is online.",
+                "x-section": "Messages and moderation"
+              },
+              "tpa-accept-cancellation": {
+                "type": "number",
+                "default": 120,
+                "title": "Tpa accept cancellation",
+                "description": "Seconds before a pending teleport request expires. Use 0 for no expiry.",
+                "x-section": "Teleportation"
+              },
+              "tpa-max-requests": {
+                "type": "number",
+                "default": 5,
+                "title": "Tpa max requests",
+                "description": "Maximum pending requests per player; older requests expire when the limit is exceeded.",
+                "x-section": "Teleportation"
+              },
+              "allow-direct-hat": {
+                "type": "boolean",
+                "default": true,
+                "title": "Allow direct hat",
+                "description": "Allow players to equip a held item as a hat by clicking their helmet slot.",
+                "x-section": "Items and abilities"
+              },
+              "allow-world-in-broadcastworld": {
+                "type": "boolean",
+                "default": true,
+                "title": "Allow world in broadcastworld",
+                "description": "Allow in-game senders to choose a world for /broadcastworld. Disable to restrict them to their current world.",
+                "x-section": "Messages and moderation"
+              },
+              "safe-usermap-names": {
+                "type": "boolean",
+                "default": true,
+                "title": "Safe usermap names",
+                "description": "Sanitize usernames before saving the user map. Usually only disabled for Minecraft China.",
+                "x-section": "Server maintenance"
+              },
+              "log-command-block-commands": {
+                "type": "boolean",
+                "default": true,
+                "title": "Log command block commands",
+                "description": "Log commands executed by command blocks.",
+                "x-section": "Server maintenance"
+              },
+              "log-console-commands": {
+                "type": "boolean",
+                "default": true,
+                "title": "Log console commands",
+                "description": "Log commands executed by the server console.",
+                "x-section": "Server maintenance"
+              },
+              "max-projectile-speed": {
+                "type": "number",
+                "default": 8,
+                "title": "Max projectile speed",
+                "description": "Maximum speed for projectiles spawned by /fireball.",
+                "x-section": "Items and abilities"
+              },
+              "max-itemlore-lines": {
+                "type": "number",
+                "default": 10,
+                "title": "Max itemlore lines",
+                "description": "Maximum number of item lore lines allowed by /itemlore.",
+                "x-section": "Items and abilities"
+              },
+              "update-check": {
+                "type": "boolean",
+                "default": true,
+                "title": "Update check",
+                "description": "Check for available EssentialsX updates.",
+                "x-section": "Server maintenance"
+              },
+              "update-bed-at-daytime": {
+                "type": "boolean",
+                "default": true,
+                "title": "Update bed at daytime",
+                "description": "Update a player’s bed location when they interact with a bed during the day.",
+                "x-section": "Homes"
+              },
+              "world-home-permissions": {
+                "type": "boolean",
+                "default": false,
+                "title": "World home permissions",
+                "description": "Require essentials.worlds.<world> when using homes in another world.",
+                "x-section": "Homes"
+              },
+              "sethome-multiple": {
+                "type": "object",
+                "properties": {
+                  "default": {
+                    "type": "number",
+                    "default": 3,
+                    "title": "Default",
+                    "description": "Home limit for the default multiple-home tier."
+                  },
+                  "vip": {
+                    "type": "number",
+                    "default": 5,
+                    "title": "Vip",
+                    "description": "Home limit granted by essentials.sethome.multiple.vip."
+                  },
+                  "staff": {
+                    "type": "number",
+                    "default": 10,
+                    "title": "Staff",
+                    "description": "Home limit granted by essentials.sethome.multiple.staff."
+                  }
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "default": 0
+                },
+                "title": "Sethome multiple",
+                "description": "Home limits by permission tier. default is the base limit; other entries use essentials.sethome.multiple.<name>.",
+                "x-section": "Homes",
+                "x-yamlFallback": false,
+                "x-emptyType": "object",
+                "x-editor": {
+                  "collection": "map"
+                }
+              },
+              "compass-towards-home-perm": {
+                "type": "boolean",
+                "default": false,
+                "title": "Compass towards home perm",
+                "description": "Require essentials.home.compass for a compass to point toward a home.",
+                "x-section": "Homes"
+              },
+              "spawn-if-no-home": {
+                "type": "boolean",
+                "default": true,
+                "title": "Spawn if no home",
+                "description": "Send players to spawn when they use /home without a saved home.",
+                "x-section": "Homes"
+              },
+              "confirm-home-overwrite": {
+                "type": "boolean",
+                "default": false,
+                "title": "Confirm home overwrite",
+                "description": "Ask for confirmation before replacing an existing home.",
+                "x-section": "Homes"
+              },
+              "starting-balance": {
+                "type": "number",
+                "default": 0,
+                "title": "Starting balance",
+                "description": "Balance assigned to new players.",
+                "x-section": "Economy"
+              },
+              "command-costs": {
+                "default": null,
+                "x-yamlFallback": false,
+                "title": "Command costs",
+                "description": "Price charged each time a command is used. Enter command names without /; kit-tools sets the price of /kit tools.",
+                "x-section": "Economy",
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": {
+                  "type": "number",
+                  "default": 0
+                },
+                "x-emptyType": "object",
+                "x-editor": {
+                  "collection": "map"
+                }
+              },
+              "currency-symbol": {
+                "type": "string",
+                "default": "$",
+                "title": "Currency symbol",
+                "description": "Symbol shown alongside balances and prices.",
+                "x-section": "Economy"
+              },
+              "currency-symbol-suffix": {
+                "type": "boolean",
+                "default": false,
+                "title": "Currency symbol suffix",
+                "description": "Place the currency symbol after the amount.",
+                "x-section": "Economy"
+              },
+              "max-money": {
+                "type": "number",
+                "default": 10000000000000,
+                "title": "Max money",
+                "description": "Maximum balance a player can hold.",
+                "x-section": "Economy"
+              },
+              "min-money": {
+                "type": "number",
+                "default": -10000,
+                "title": "Min money",
+                "description": "Lowest allowed balance. Use 0 to prevent loans; negative balances require essentials.eco.loan and must remain above negative max-money.",
+                "x-section": "Economy"
+              },
+              "economy-log-enabled": {
+                "type": "boolean",
+                "default": false,
+                "title": "Economy log enabled",
+                "description": "Record sign trades and /sell transactions in the economy log.",
+                "x-section": "Economy"
+              },
+              "economy-log-uuids": {
+                "type": "boolean",
+                "default": false,
+                "title": "Economy log uuids",
+                "description": "Identify players by UUID instead of username in the economy log.",
+                "x-section": "Economy"
+              },
+              "economy-log-update-enabled": {
+                "type": "boolean",
+                "default": false,
+                "title": "Economy log update enabled",
+                "description": "Also record Vault transactions from other plugins. This can produce large logs.",
+                "x-section": "Economy"
+              },
+              "minimum-pay-amount": {
+                "type": "number",
+                "default": 0.001,
+                "title": "Minimum pay amount",
+                "description": "Smallest amount accepted by /pay.",
+                "x-section": "Economy"
+              },
+              "pay-excludes-ignore-list": {
+                "type": "boolean",
+                "default": false,
+                "title": "Pay excludes ignore list",
+                "description": "Block payments to players who are ignoring the sender.",
+                "x-section": "Economy"
+              },
+              "show-zero-baltop": {
+                "type": "boolean",
+                "default": true,
+                "title": "Show zero baltop",
+                "description": "Include non-positive balances in /baltop. Run /baltop force after reloading to refresh the ranking.",
+                "x-section": "Economy"
+              },
+              "baltop-requirements": {
+                "type": "object",
+                "properties": {
+                  "minimum-balance": {
+                    "type": "number",
+                    "default": 0,
+                    "title": "Minimum balance",
+                    "description": "Minimum balance required for /baltop eligibility."
+                  },
+                  "minimum-playtime": {
+                    "type": "number",
+                    "default": 0,
+                    "title": "Minimum playtime",
+                    "description": "Minimum playtime in seconds required for /baltop eligibility."
+                  }
+                },
+                "additionalProperties": true,
+                "title": "Baltop requirements",
+                "description": "Minimum balance and playtime required to appear in the balance ranking.",
+                "x-section": "Economy"
+              },
+              "baltop-entry-limit": {
+                "type": "number",
+                "default": -1,
+                "title": "Baltop entry limit",
+                "description": "Maximum cached balance-ranking entries. Use -1 for no limit.",
+                "x-section": "Economy"
+              },
+              "sell-multipliers": {
+                "type": "object",
+                "properties": {
+                  "default": {
+                    "type": "number",
+                    "default": 1,
+                    "title": "Default",
+                    "description": "Base multiplier for sales without a higher permission tier."
+                  },
+                  "double": {
+                    "type": "number",
+                    "default": 2,
+                    "title": "Double",
+                    "description": "Sale multiplier granted by essentials.sell.multiplier.double."
+                  },
+                  "triple": {
+                    "type": "number",
+                    "default": 3,
+                    "title": "Triple",
+                    "description": "Sale multiplier granted by essentials.sell.multiplier.triple."
+                  }
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "default": 0
+                },
+                "title": "Sell multipliers",
+                "description": "Sale-price multipliers by permission tier. Other tiers use essentials.sell.multiplier.<name>.",
+                "x-section": "Economy",
+                "x-yamlFallback": false,
+                "x-emptyType": "object",
+                "x-editor": {
+                  "collection": "map"
+                }
+              },
+              "non-ess-in-help": {
+                "type": "boolean",
+                "default": true,
+                "title": "Non ess in help",
+                "description": "Include commands from other plugins in /help.",
+                "x-section": "Commands and permissions"
+              },
+              "hide-permissionless-help": {
+                "type": "boolean",
+                "default": true,
+                "title": "Hide permissionless help",
+                "description": "Hide help for plugins the player cannot use, subject to their EssentialsX help permissions.",
+                "x-section": "Commands and permissions"
+              },
+              "chat": {
+                "type": "object",
+                "properties": {
+                  "radius": {
+                    "type": "number",
+                    "default": 0,
+                    "title": "Radius",
+                    "description": "Chat range in blocks. Use 0 for global chat; shout and spy permissions can bypass the range."
+                  },
+                  "format": {
+                    "type": [
+                      "string",
+                      "object"
+                    ],
+                    "default": "<{DISPLAYNAME}> {MESSAGE}",
+                    "title": "Format",
+                    "description": "Default chat format. Use {DISPLAYNAME} and {MESSAGE}; display names already include prefixes and suffixes. A mapping can define normal, question and shout formats.",
+                    "x-yamlFallback": true,
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "group-formats": {
+                    "default": null,
+                    "x-yamlFallback": true,
+                    "title": "Group formats",
+                    "description": "Chat formats by case-sensitive permission group name or LuckPerms display alias. Each value can be a format string or a mapping of chat types.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": [
+                        "string",
+                        "object"
+                      ],
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "world-aliases": {
+                    "default": null,
+                    "x-yamlFallback": false,
+                    "title": "World aliases",
+                    "description": "Short display names for worlds used by the {WORLD} chat placeholder. Keys must match world names.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "x-emptyType": "object",
+                    "x-editor": {
+                      "collection": "map"
+                    }
+                  },
+                  "shout-default": {
+                    "type": "boolean",
+                    "default": false,
+                    "title": "Shout default",
+                    "description": "Start players in shout mode by default."
+                  },
+                  "persist-shout": {
+                    "type": "boolean",
+                    "default": false,
+                    "title": "Persist shout",
+                    "description": "Remember shout mode across server restarts."
+                  },
+                  "question-enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "title": "Question enabled",
+                    "description": "Allow players to use question chat."
+                  },
+                  "paper-chat-events": {
+                    "type": "boolean",
+                    "default": true,
+                    "title": "Paper chat events",
+                    "description": "Use Paper’s modern chat events for features such as hover and click actions. Requires a server restart after changes."
+                  }
+                },
+                "additionalProperties": true,
+                "title": "Chat",
+                "description": "Requires EssentialsX Chat. Configure message formats, chat range and world aliases.",
+                "x-section": "Chat module"
+              },
+              "protect": {
+                "type": "object",
+                "properties": {
+                  "prevent": {
+                    "type": "object",
+                    "properties": {
+                      "lava-flow": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Lava flow",
+                        "description": "Enable to prevent lava flowing."
+                      },
+                      "water-flow": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Water flow",
+                        "description": "Enable to prevent water flowing."
+                      },
+                      "water-bucket-flow": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Water bucket flow",
+                        "description": "Enable to prevent water placed from buckets flowing."
+                      },
+                      "fire-spread": {
+                        "type": "boolean",
+                        "default": true,
+                        "title": "Fire spread",
+                        "description": "Enable to prevent fire spreading."
+                      },
+                      "lava-fire-spread": {
+                        "type": "boolean",
+                        "default": true,
+                        "title": "Lava fire spread",
+                        "description": "Enable to prevent lava starting fires."
+                      },
+                      "lava-itemdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Lava itemdamage",
+                        "description": "Enable to prevent lava damaging dropped items."
+                      },
+                      "flint-fire": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Flint fire",
+                        "description": "Enable to prevent flint and steel starting fires."
+                      },
+                      "lightning-fire-spread": {
+                        "type": "boolean",
+                        "default": true,
+                        "title": "Lightning fire spread",
+                        "description": "Enable to prevent lightning starting fires."
+                      },
+                      "portal-creation": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Portal creation",
+                        "description": "Enable to prevent portal creation."
+                      },
+                      "tnt-explosion": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Tnt explosion",
+                        "description": "Enable to prevent TNT explosions."
+                      },
+                      "tnt-playerdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Tnt playerdamage",
+                        "description": "Enable to prevent TNT damage to players."
+                      },
+                      "tnt-itemdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Tnt itemdamage",
+                        "description": "Enable to prevent TNT damage to dropped items."
+                      },
+                      "tnt-minecart-explosion": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Tnt minecart explosion",
+                        "description": "Enable to prevent TNT minecart explosions."
+                      },
+                      "tnt-minecart-playerdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Tnt minecart playerdamage",
+                        "description": "Enable to prevent TNT minecart damage to players."
+                      },
+                      "tnt-minecart-itemdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Tnt minecart itemdamage",
+                        "description": "Enable to prevent TNT minecart damage to dropped items."
+                      },
+                      "fireball-explosion": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Fireball explosion",
+                        "description": "Enable to prevent fireball explosions."
+                      },
+                      "fireball-fire": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Fireball fire",
+                        "description": "Enable to prevent fireball ignition."
+                      },
+                      "fireball-playerdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Fireball playerdamage",
+                        "description": "Enable to prevent fireball damage to players."
+                      },
+                      "fireball-itemdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Fireball itemdamage",
+                        "description": "Enable to prevent fireball damage to dropped items."
+                      },
+                      "windcharge-explosion": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Windcharge explosion",
+                        "description": "Enable to prevent wind charge explosions."
+                      },
+                      "witherskull-explosion": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Witherskull explosion",
+                        "description": "Enable to prevent wither skull explosions."
+                      },
+                      "witherskull-playerdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Witherskull playerdamage",
+                        "description": "Enable to prevent wither skull damage to players."
+                      },
+                      "witherskull-itemdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Witherskull itemdamage",
+                        "description": "Enable to prevent wither skull damage to dropped items."
+                      },
+                      "wither-spawnexplosion": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Wither spawnexplosion",
+                        "description": "Enable to prevent the wither spawn explosion."
+                      },
+                      "wither-blockreplace": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Wither blockreplace",
+                        "description": "Enable to prevent withers replacing blocks."
+                      },
+                      "creeper-explosion": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Creeper explosion",
+                        "description": "Enable to prevent creeper explosions."
+                      },
+                      "creeper-playerdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Creeper playerdamage",
+                        "description": "Enable to prevent creeper damage to players."
+                      },
+                      "creeper-itemdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Creeper itemdamage",
+                        "description": "Enable to prevent creeper damage to dropped items."
+                      },
+                      "creeper-blockdamage": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Creeper blockdamage",
+                        "description": "Enable to prevent creeper damage to blocks."
+                      },
+                      "ender-crystal-explosion": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Ender crystal explosion",
+                        "description": "Enable to prevent end crystal explosions."
+                      },
+                      "enderdragon-blockdamage": {
+                        "type": "boolean",
+                        "default": true,
+                        "title": "Enderdragon blockdamage",
+                        "description": "Enable to prevent ender dragons damaging blocks."
+                      },
+                      "enderman-pickup": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Enderman pickup",
+                        "description": "Enable to prevent endermen picking up blocks."
+                      },
+                      "villager-death": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Villager death",
+                        "description": "Enable to prevent villagers dying."
+                      },
+                      "bed-explosion": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Bed explosion",
+                        "description": "Enable to prevent bed explosions."
+                      },
+                      "respawn-anchor-explosion": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Respawn anchor explosion",
+                        "description": "Enable to prevent respawn anchor explosions."
+                      },
+                      "entitytarget": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Entitytarget",
+                        "description": "Enable to prevent mobs targeting players unless they have essentials.protect.entitytarget.bypass."
+                      },
+                      "zombie-door-break": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Zombie door break",
+                        "description": "Enable to prevent zombies breaking doors."
+                      },
+                      "ravager-thief": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Ravager thief",
+                        "description": "Enable to prevent ravagers destroying blocks."
+                      },
+                      "sheep-eat-grass": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Sheep eat grass",
+                        "description": "Enable to prevent sheep eating grass."
+                      },
+                      "transformation": {
+                        "type": "object",
+                        "properties": {
+                          "charged-creeper": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Charged creeper",
+                            "description": "Enable to prevent creepers becoming charged."
+                          },
+                          "zombie-villager": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Zombie villager",
+                            "description": "Enable to prevent villagers becoming zombies."
+                          },
+                          "villager": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Villager",
+                            "description": "Enable to prevent zombie villagers being cured."
+                          },
+                          "witch": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Witch",
+                            "description": "Enable to prevent villagers becoming witches."
+                          },
+                          "zombie-pigman": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Zombie pigman",
+                            "description": "Enable to prevent pigs becoming zombified piglins."
+                          },
+                          "drowned": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Drowned",
+                            "description": "Enable to prevent zombies becoming drowned and husks becoming zombies."
+                          },
+                          "mooshroom": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Mooshroom",
+                            "description": "Enable to prevent mooshrooms changing color."
+                          }
+                        },
+                        "additionalProperties": true,
+                        "title": "Transformation",
+                        "description": "Prevent selected mob transformations when their switches are enabled."
+                      },
+                      "spawn": {
+                        "type": "object",
+                        "properties": {
+                          "creeper": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Creeper",
+                            "description": "Enable to prevent creeper spawning."
+                          },
+                          "skeleton": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Skeleton",
+                            "description": "Enable to prevent skeleton spawning."
+                          },
+                          "spider": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Spider",
+                            "description": "Enable to prevent spider spawning."
+                          },
+                          "giant": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Giant",
+                            "description": "Enable to prevent giant spawning."
+                          },
+                          "zombie": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Zombie",
+                            "description": "Enable to prevent zombie spawning."
+                          },
+                          "slime": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Slime",
+                            "description": "Enable to prevent slime spawning."
+                          },
+                          "ghast": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Ghast",
+                            "description": "Enable to prevent ghast spawning."
+                          },
+                          "pig_zombie": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Pig zombie",
+                            "description": "Enable to prevent pig zombie spawning."
+                          },
+                          "enderman": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Enderman",
+                            "description": "Enable to prevent enderman spawning."
+                          },
+                          "cave_spider": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Cave spider",
+                            "description": "Enable to prevent cave spider spawning."
+                          },
+                          "silverfish": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Silverfish",
+                            "description": "Enable to prevent silverfish spawning."
+                          },
+                          "blaze": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Blaze",
+                            "description": "Enable to prevent blaze spawning."
+                          },
+                          "magma_cube": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Magma cube",
+                            "description": "Enable to prevent magma cube spawning."
+                          },
+                          "ender_dragon": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Ender dragon",
+                            "description": "Enable to prevent ender dragon spawning."
+                          },
+                          "pig": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Pig",
+                            "description": "Enable to prevent pig spawning."
+                          },
+                          "sheep": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Sheep",
+                            "description": "Enable to prevent sheep spawning."
+                          },
+                          "cow": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Cow",
+                            "description": "Enable to prevent cow spawning."
+                          },
+                          "chicken": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Chicken",
+                            "description": "Enable to prevent chicken spawning."
+                          },
+                          "squid": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Squid",
+                            "description": "Enable to prevent squid spawning."
+                          },
+                          "wolf": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Wolf",
+                            "description": "Enable to prevent wolf spawning."
+                          },
+                          "mushroom_cow": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Mushroom cow",
+                            "description": "Enable to prevent mushroom cow spawning."
+                          },
+                          "snowman": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Snowman",
+                            "description": "Enable to prevent snowman spawning."
+                          },
+                          "ocelot": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Ocelot",
+                            "description": "Enable to prevent ocelot spawning."
+                          },
+                          "iron_golem": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Iron golem",
+                            "description": "Enable to prevent iron golem spawning."
+                          },
+                          "villager": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Villager",
+                            "description": "Enable to prevent villager spawning."
+                          },
+                          "wither": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Wither",
+                            "description": "Enable to prevent wither spawning."
+                          },
+                          "bat": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Bat",
+                            "description": "Enable to prevent bat spawning."
+                          },
+                          "witch": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Witch",
+                            "description": "Enable to prevent witch spawning."
+                          },
+                          "horse": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Horse",
+                            "description": "Enable to prevent horse spawning."
+                          },
+                          "phantom": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Phantom",
+                            "description": "Enable to prevent phantom spawning."
+                          }
+                        },
+                        "additionalProperties": true,
+                        "title": "Spawn",
+                        "description": "Prevent spawning for each enabled mob type."
+                      }
+                    },
+                    "additionalProperties": true,
+                    "title": "Prevent",
+                    "description": "Choose which world behaviors and entity actions to block."
+                  },
+                  "creeper": {
+                    "type": "object",
+                    "properties": {
+                      "max-height": {
+                        "type": "number",
+                        "default": -1,
+                        "title": "Max height",
+                        "description": "Highest Y level where creepers may explode. Use -1 for no height limit; the explosion prevention switch takes precedence."
+                      }
+                    },
+                    "additionalProperties": true,
+                    "title": "Creeper",
+                    "description": "Additional limits on creeper explosions."
+                  },
+                  "disable": {
+                    "type": "object",
+                    "properties": {
+                      "fall": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Fall",
+                        "description": "Enable to disable fall damage."
+                      },
+                      "pvp": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Pvp",
+                        "description": "Enable to disable PvP, except between players with essentials.protect.pvp."
+                      },
+                      "drown": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Drown",
+                        "description": "Enable to disable drowning damage."
+                      },
+                      "suffocate": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Suffocate",
+                        "description": "Enable to disable suffocation damage."
+                      },
+                      "lavadmg": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Lavadmg",
+                        "description": "Enable to disable lava damage to players."
+                      },
+                      "projectiles": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Projectiles",
+                        "description": "Enable to disable projectile damage."
+                      },
+                      "contactdmg": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Contactdmg",
+                        "description": "Enable to disable contact damage from blocks such as cacti."
+                      },
+                      "firedmg": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Firedmg",
+                        "description": "Enable to disable fire damage."
+                      },
+                      "lightning": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Lightning",
+                        "description": "Enable to disable lightning damage."
+                      },
+                      "wither": {
+                        "type": "boolean",
+                        "default": false,
+                        "title": "Wither",
+                        "description": "Enable to disable wither damage."
+                      },
+                      "weather": {
+                        "type": "object",
+                        "properties": {
+                          "storm": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Storm",
+                            "description": "Enable to disable storm weather effects."
+                          },
+                          "thunder": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Thunder",
+                            "description": "Enable to disable thunder weather effects."
+                          },
+                          "lightning": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Lightning",
+                            "description": "Enable to disable lightning weather effects."
+                          }
+                        },
+                        "additionalProperties": true,
+                        "title": "Weather",
+                        "description": "Disable selected weather effects."
+                      },
+                      "build": {
+                        "type": "boolean",
+                        "default": true,
+                        "title": "Build",
+                        "description": "Require essentials.build to place or break blocks. Requires EssentialsX AntiBuild."
+                      },
+                      "use": {
+                        "type": "boolean",
+                        "default": true,
+                        "title": "Use",
+                        "description": "Require essentials.build to use items. Requires EssentialsX AntiBuild."
+                      },
+                      "warn-on-build-disallow": {
+                        "type": "boolean",
+                        "default": true,
+                        "title": "Warn on build disallow",
+                        "description": "Tell players when EssentialsX AntiBuild denies a build action."
+                      }
+                    },
+                    "additionalProperties": true,
+                    "title": "Disable",
+                    "description": "Disable selected damage types and behaviors. Build and item-use restrictions require EssentialsX AntiBuild."
+                  },
+                  "alert": {
+                    "type": "object",
+                    "properties": {
+                      "on-placement": {
+                        "type": "string",
+                        "default": "LAVA,TNT,LAVA_BUCKET",
+                        "title": "On placement",
+                        "description": "Comma-separated materials that trigger an alert when placing blocks. Blank disables this alert."
+                      },
+                      "on-use": {
+                        "type": "string",
+                        "default": "LAVA_BUCKET",
+                        "title": "On use",
+                        "description": "Comma-separated materials that trigger an alert when using items. Blank disables this alert."
+                      },
+                      "on-break": {
+                        "default": null,
+                        "x-yamlFallback": false,
+                        "title": "On break",
+                        "description": "Comma-separated materials that trigger an alert when breaking blocks. Blank disables this alert.",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-emptyType": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "title": "Alert",
+                    "description": "Materials that trigger AntiBuild alerts. Enter comma-separated Bukkit material names; blank disables that alert."
+                  },
+                  "blacklist": {
+                    "type": "object",
+                    "properties": {
+                      "placement": {
+                        "type": "string",
+                        "default": "LAVA,TNT,LAVA_BUCKET",
+                        "title": "Placement",
+                        "description": "Comma-separated materials to prevent placing. Blank leaves this unrestricted."
+                      },
+                      "usage": {
+                        "type": "string",
+                        "default": "LAVA_BUCKET",
+                        "title": "Usage",
+                        "description": "Comma-separated materials to prevent using. Blank leaves this unrestricted."
+                      },
+                      "break": {
+                        "default": null,
+                        "x-yamlFallback": false,
+                        "title": "Break",
+                        "description": "Comma-separated materials to prevent breaking. Blank leaves this unrestricted.",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-emptyType": "string"
+                      },
+                      "piston": {
+                        "default": null,
+                        "x-yamlFallback": false,
+                        "title": "Piston",
+                        "description": "Comma-separated materials to prevent moving with pistons. Blank leaves this unrestricted.",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-emptyType": "string"
+                      },
+                      "dispenser": {
+                        "default": null,
+                        "x-yamlFallback": false,
+                        "title": "Dispenser",
+                        "description": "Comma-separated materials to prevent dispensing. Blank leaves this unrestricted.",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-emptyType": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "title": "Blacklist",
+                    "description": "Materials restricted by EssentialsX AntiBuild. Enter comma-separated Bukkit material names."
+                  }
+                },
+                "additionalProperties": true,
+                "title": "Protect",
+                "description": "Requires EssentialsX Protect for world protection and EssentialsX AntiBuild for build permissions, alerts and blacklists. Enabled prevention switches block the named behavior.",
+                "x-section": "Protection and building"
+              },
+              "newbies": {
+                "type": "object",
+                "properties": {
+                  "announce-format": {
+                    "type": "string",
+                    "default": "&dWelcome {DISPLAYNAME}&d to the server!",
+                    "title": "Announce format",
+                    "description": "First-join announcement. Supports {DISPLAYNAME}; blank disables it."
+                  },
+                  "spawnpoint": {
+                    "type": "string",
+                    "default": "newbies",
+                    "title": "Spawnpoint",
+                    "description": "Spawn group for new players, created with /setspawn <group>. Use none for the world’s spawnpoint."
+                  },
+                  "kit": {
+                    "type": "string",
+                    "default": "tools",
+                    "title": "Kit",
+                    "description": "Kit given on first join, ignoring its normal cost, permission and cooldown. Blank disables the starter kit."
+                  }
+                },
+                "additionalProperties": true,
+                "title": "Newbies",
+                "description": "Requires EssentialsX Spawn. Customize a player’s first join.",
+                "x-section": "Spawn and new players"
+              },
+              "respawn-listener-priority": {
+                "type": "string",
+                "default": "high",
+                "title": "Respawn listener priority",
+                "description": "Event priority for respawning. none uses vanilla handling; high favors EssentialsX Spawn. Requires a server restart.",
+                "x-section": "Spawn and new players",
+                "enum": [
+                  "none",
+                  "lowest",
+                  "low",
+                  "normal",
+                  "high",
+                  "highest",
+                  "monitor"
+                ]
+              },
+              "spawn-join-listener-priority": {
+                "type": "string",
+                "default": "high",
+                "title": "Spawn join listener priority",
+                "description": "Event priority for join spawning. Other spawn plugins may compete with this handler. Requires a server restart.",
+                "x-section": "Spawn and new players",
+                "enum": [
+                  "none",
+                  "lowest",
+                  "low",
+                  "normal",
+                  "high",
+                  "highest",
+                  "monitor"
+                ]
+              },
+              "respawn-at-home": {
+                "type": "boolean",
+                "default": false,
+                "title": "Respawn at home",
+                "description": "Respawn players at their first home or bed instead of the server spawn.",
+                "x-section": "Spawn and new players"
+              },
+              "respawn-at-home-bed": {
+                "type": "boolean",
+                "default": true,
+                "title": "Respawn at home bed",
+                "description": "Prefer the bed over the first home when respawn-at-home is enabled.",
+                "x-section": "Spawn and new players"
+              },
+              "respawn-at-anchor": {
+                "type": "boolean",
+                "default": false,
+                "title": "Respawn at anchor",
+                "description": "Respect saved respawn anchors when choosing a respawn location.",
+                "x-section": "Spawn and new players"
+              },
+              "random-spawn-location": {
+                "type": "string",
+                "default": "none",
+                "title": "Random spawn location",
+                "description": "Random-spawn location name configured by /settpr or tpr.yml. Overrides the new-player spawnpoint; none disables it.",
+                "x-section": "Spawn and new players"
+              },
+              "random-respawn-location": {
+                "type": "string",
+                "default": "none",
+                "title": "Random respawn location",
+                "description": "Random-respawn location name from tpr.yml. Use none to disable.",
+                "x-section": "Spawn and new players"
+              },
+              "spawn-on-join": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "array"
+                ],
+                "default": false,
+                "title": "Spawn on join",
+                "description": "Use true to send all joining players to spawn, false to disable, or a group name/list to limit it to selected groups.",
+                "x-section": "Spawn and new players",
+                "x-yamlFallback": true,
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true,
+            "x-bettersync": {
+              "format": 1,
+              "plugin": "bettereditor-essentialsx",
+              "schemaVersion": "2.22.0-r2",
+              "displayName": "EssentialsX"
+            }
+          }
+        },
         {
           "schemaVersion": "2.22.0-r1",
           "targetVersions": [

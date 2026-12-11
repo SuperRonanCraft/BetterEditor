@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve, relative } from 'node:path';
 import { parseDocument, isMap, isSeq, isScalar } from 'yaml';
-export function generateSchema(text, yamlVersion = '1.1', overrides = {}) {
+export function generateSchema(text, yamlVersion = '1.1', overrides = {}, includeComments = true) {
   const doc = parseDocument(text, { version: yamlVersion, uniqueKeys: true });
   if (doc.errors.length || doc.warnings.length) throw new Error('Invalid defaults: ' + [...doc.errors, ...doc.warnings].join('; '));
   doc.toJS({ maxAliasCount: 0 });
@@ -13,7 +13,7 @@ export function generateSchema(text, yamlVersion = '1.1', overrides = {}) {
       const properties = Object.fromEntries(node.items.map(pair => {
         if (!isScalar(pair.key) || typeof pair.key.value !== 'string') throw new Error('Defaults need string mapping keys');
         const child = schema(pair.value, [...path, pair.key.value]);
-        if (pair.key.commentBefore) child.description = pair.key.commentBefore.trim();
+        if (includeComments && pair.key.commentBefore && child.description === undefined) child.description = pair.key.commentBefore.trim();
         return [pair.key.value, child];
       }));
       value = { type: 'object', properties, additionalProperties: true };
@@ -44,9 +44,15 @@ export async function build(root) {
       const hash = createHash('sha256').update(bytes).digest('hex');
       if (profile.source?.configSha256 && hash !== profile.source.configSha256) throw new Error('Upstream defaults checksum mismatch');
       profile.defaults = bytes.toString('utf8').replaceAll('${full.version}', profile.targetVersions[0]);
-      profile.schema = generateSchema(profile.defaults, profile.yamlVersion, profile.overrides);
+      let metadata = profile.overrides ?? {};
+      if (profile.metadataFile) {
+        const metadataPath = resolve(root, profile.metadataFile);
+        if (relative(root, metadataPath).startsWith('..')) throw new Error('Metadata must be inside the project');
+        metadata = { ...metadata, ...JSON.parse(await readFile(metadataPath, 'utf8')) };
+      }
+      profile.schema = generateSchema(profile.defaults, profile.yamlVersion, metadata, profile.includeComments ?? true);
       profile.schema['x-bettersync'] = { format: 1, plugin: editor.id, schemaVersion: profile.schemaVersion, displayName: editor.name };
-      delete profile.defaultsFile; delete profile.overrides;
+      delete profile.defaultsFile; delete profile.overrides; delete profile.metadataFile; delete profile.includeComments;
     }
   }
   await mkdir(resolve(root, 'dist'), { recursive: true });
