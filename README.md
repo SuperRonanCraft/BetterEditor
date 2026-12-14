@@ -44,7 +44,7 @@ EDITOR_CATALOG_DIR=/config/BetterEditor/dist pnpm editor:catalogs
 pnpm editor:catalogs:check
 ```
 
-Pages: `/editors/bettereditor` and `/editors/bettereditor/essentialsx`.
+Pages: `/plugins/bettereditor/editor` and `/plugins/bettereditor/editor/essentialsx`.
 
 Repository: https://github.com/SuperRonanCraft/BetterEditor. No artifacts have been published. Before production use, publish compatible BetterSync and BetterEditor releases, rebuild/deploy Minecentral, and complete live server round-trip testing.
 

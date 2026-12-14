@@ -6,7 +6,7 @@ Status: planning complete. Product requirements were reviewed with the owner; co
 
 All third-party editors belong to BetterEditor, not independent plugin catalog entries. BetterEditor publishes one versioned catalog with an editor array; each editor owns its profiles, schema, defaults, target identity, permissions and command/activation blueprints. Minecentral discovers pages at build time through a generic owner/target route. No hardcoded website registration or database row is needed for each target. This supersedes the earlier proposal for an independent EssentialsX catalog entry.
 
-Implementation uses `/editors/bettereditor` and `/editors/bettereditor/essentialsx`. Stable payload identity is `bettereditor-essentialsx`, keeping the owner namespace distinct from existing single-plugin editors. Profiles carry explicit target-version mappings; stored schema revisions select those mappings. Adding a compatible target requires BetterEditor catalog/defaults changes, publishing its release artifact, and rebuilding the website.
+Implementation uses `/plugins/bettereditor/editor` and `/plugins/bettereditor/editor/essentialsx`. Stable payload identity is `bettereditor-essentialsx`, keeping the owner namespace distinct from existing single-plugin editors. Profiles carry explicit target-version mappings; stored schema revisions select those mappings. Adding a compatible target requires BetterEditor catalog/defaults changes, publishing its release artifact, and rebuilding the website.
 
 ## Outcome
 

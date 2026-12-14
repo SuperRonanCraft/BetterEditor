@@ -83,7 +83,7 @@ public final class BetterEditorPlugin extends JavaPlugin {
             try {
                 JsonObject response=new EditorHttp(website,schema.id(),schema.schemaVersion()).request("POST","/api/editor/tokens",body,null);
                 String token=response.get("token").getAsString(); if(!token.matches("[A-Za-z0-9_-]{8}"))throw new IOException("Invalid editor response");
-                String url=website+"/editors/bettereditor/"+editor.get("slug").getAsString()+"?token="+token;
+                String url=website+"/plugins/bettereditor/editor/"+editor.get("slug").getAsString()+"?token="+token;
                 main(()->{CommandSender who=recipient(player);if(who==null||!allowed(who,editor))return;
                     who.sendMessage("Private editor link expires in 24 hours. Save online, then run the sync command. Do not share the link.");
                     if(who instanceof Player){TextComponent link=new TextComponent("Open "+editor.get("name").getAsString()+" editor");link.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL,url));((Player)who).spigot().sendMessage(link);}else who.sendMessage(url);
