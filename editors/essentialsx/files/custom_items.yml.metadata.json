@@ -1,0 +1,12 @@
+{
+  "[\"aliases\"]": {
+    "title": "Item aliases",
+    "description": "Map a custom item name to an existing EssentialsX item identifier.",
+    "properties": {},
+    "x-editor": {"collection": "map"},
+    "additionalProperties": {
+      "type": "string",
+      "default": ""
+    }
+  }
+}

@@ -9,7 +9,7 @@
     {
       "slug": "essentialsx",
       "name": "EssentialsX",
-      "description": "Edit EssentialsX config.yml, including homes, teleportation and economy settings.",
+      "description": "Configure EssentialsX settings, kits, item prices, text pages and message overrides.",
       "targetPlugin": "Essentials",
       "configFile": "config.yml",
       "commands": {
@@ -112,7 +112,2284 @@
           }
         }
       ],
-      "permission": "bettereditor.essentials"
+      "permission": "bettereditor.essentials",
+      "fileLabel": "Settings",
+      "category": "Configuration"
+    },
+    {
+      "slug": "essentialsx-kits",
+      "parent": "essentialsx",
+      "fileSlug": "kits",
+      "fileLabel": "Kits",
+      "category": "Configuration",
+      "format": "yaml",
+      "name": "EssentialsX \u00b7 Kits",
+      "description": "Create named kits with a cooldown and a list of items or commands. Kit names should be lowercase.",
+      "targetPlugin": "Essentials",
+      "configFile": "kits.yml",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials kits editor",
+        "sync": "/bettereditor essentials kits editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/kits.yml",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/kits.yml",
+            "configSha256": "9448aaa5fecd01c68bbc6a58060a0f8d5ab78a1cdd769b57dfd903e074ce77e5"
+          },
+          "metadataFile": "editors/essentialsx/files/kits.yml.metadata.json"
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-worth",
+      "parent": "essentialsx",
+      "fileSlug": "worth",
+      "fileLabel": "Item prices",
+      "category": "Configuration",
+      "format": "yaml",
+      "name": "EssentialsX \u00b7 Item prices",
+      "description": "Prices used when selling items. Remove an item or use -1 to disable selling. Nested mappings can specify legacy data values.",
+      "targetPlugin": "Essentials",
+      "configFile": "worth.yml",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials worth editor",
+        "sync": "/bettereditor essentials worth editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/worth.yml",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/worth.yml",
+            "configSha256": "458da19b300a8cd2cce4537faf900179c8bab73daa2a5a248fa64619b641ab48"
+          },
+          "metadataFile": "editors/essentialsx/files/worth.yml.metadata.json"
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-custom-items",
+      "parent": "essentialsx",
+      "fileSlug": "custom-items",
+      "fileLabel": "Item aliases",
+      "category": "Configuration",
+      "format": "yaml",
+      "name": "EssentialsX \u00b7 Item aliases",
+      "description": "Map a custom item name to an existing EssentialsX item identifier.",
+      "targetPlugin": "Essentials",
+      "configFile": "custom_items.yml",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials custom-items editor",
+        "sync": "/bettereditor essentials custom-items editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/custom_items.yml",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/custom_items.yml",
+            "configSha256": "cdcdc1ac85327aef5046b9ee160d4d79067dc836e8c9756804a917a0a3718115"
+          },
+          "metadataFile": "editors/essentialsx/files/custom_items.yml.metadata.json"
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-tpr",
+      "parent": "essentialsx",
+      "fileSlug": "tpr",
+      "fileLabel": "Random teleport",
+      "category": "Configuration",
+      "format": "yaml",
+      "name": "EssentialsX \u00b7 Random teleport",
+      "description": "The named random teleport location to use. {world} selects the current world.",
+      "targetPlugin": "Essentials",
+      "configFile": "tpr.yml",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials tpr editor",
+        "sync": "/bettereditor essentials tpr editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/tpr.yml",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/tpr.yml",
+            "configSha256": "bbbd44aac462d7312533ef558b5fe8a980673c33d23ea6e97b624adca2469bb4"
+          },
+          "metadataFile": "editors/essentialsx/files/tpr.yml.metadata.json"
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-motd",
+      "parent": "essentialsx",
+      "fileSlug": "motd",
+      "fileLabel": "Message of the day",
+      "category": "Text pages",
+      "format": "text",
+      "name": "EssentialsX \u00b7 Message of the day",
+      "description": "Edit this EssentialsX text page. Preserve formatting codes, placeholders and page or chapter markers.",
+      "targetPlugin": "Essentials",
+      "configFile": "motd.txt",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials motd editor",
+        "sync": "/bettereditor essentials motd editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/motd.txt",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/motd.txt",
+            "configSha256": "a1d39b6aad50c9927e94853012c1601cf78fe47d27b9baebae8f02d81db1133b"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-rules",
+      "parent": "essentialsx",
+      "fileSlug": "rules",
+      "fileLabel": "Rules",
+      "category": "Text pages",
+      "format": "text",
+      "name": "EssentialsX \u00b7 Rules",
+      "description": "Edit this EssentialsX text page. Preserve formatting codes, placeholders and page or chapter markers.",
+      "targetPlugin": "Essentials",
+      "configFile": "rules.txt",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials rules editor",
+        "sync": "/bettereditor essentials rules editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/rules.txt",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/rules.txt",
+            "configSha256": "dc25d5fa35730f04c30aaec1ab8ad4842f428c5550e2c5c61afa69d43c22f822"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-info",
+      "parent": "essentialsx",
+      "fileSlug": "info",
+      "fileLabel": "Information",
+      "category": "Text pages",
+      "format": "text",
+      "name": "EssentialsX \u00b7 Information",
+      "description": "Edit this EssentialsX text page. Preserve formatting codes, placeholders and page or chapter markers.",
+      "targetPlugin": "Essentials",
+      "configFile": "info.txt",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials info editor",
+        "sync": "/bettereditor essentials info editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/info.txt",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/info.txt",
+            "configSha256": "35147caef441e0eb14ae0c2167fc65cc9c5000fe06a6277d99d28f90795029ea"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-custom",
+      "parent": "essentialsx",
+      "fileSlug": "custom",
+      "fileLabel": "Custom text",
+      "category": "Text pages",
+      "format": "text",
+      "name": "EssentialsX \u00b7 Custom text",
+      "description": "Edit this EssentialsX text page. Preserve formatting codes, placeholders and page or chapter markers.",
+      "targetPlugin": "Essentials",
+      "configFile": "custom.txt",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials custom editor",
+        "sync": "/bettereditor essentials custom editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/custom.txt",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/custom.txt",
+            "configSha256": "326785394ed9b92fb2e5434bbfa8923ef8f34803690cee3cc298e113ecd13273"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-book",
+      "parent": "essentialsx",
+      "fileSlug": "book",
+      "fileLabel": "Books",
+      "category": "Text pages",
+      "format": "text",
+      "name": "EssentialsX \u00b7 Books",
+      "description": "Edit this EssentialsX text page. Preserve formatting codes, placeholders and page or chapter markers.",
+      "targetPlugin": "Essentials",
+      "configFile": "book.txt",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials book editor",
+        "sync": "/bettereditor essentials book editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/book.txt",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/book.txt",
+            "configSha256": "7cf98ccd1dd2110c4d20bc5269eedb60b3ef77b67e70ba84ee4e3ecd5ef2b5fa"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages",
+      "parent": "essentialsx",
+      "fileSlug": "messages",
+      "fileLabel": "messages",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 messages",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages editor",
+        "sync": "/bettereditor essentials messages editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-bg",
+      "parent": "essentialsx",
+      "fileSlug": "messages-bg",
+      "fileLabel": "Messages \u00b7 bg",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 bg",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_bg.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-bg editor",
+        "sync": "/bettereditor essentials messages-bg editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_bg.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_bg.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-bs",
+      "parent": "essentialsx",
+      "fileSlug": "messages-bs",
+      "fileLabel": "Messages \u00b7 bs",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 bs",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_bs.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-bs editor",
+        "sync": "/bettereditor essentials messages-bs editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_bs.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_bs.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-cs",
+      "parent": "essentialsx",
+      "fileSlug": "messages-cs",
+      "fileLabel": "Messages \u00b7 cs",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 cs",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_cs.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-cs editor",
+        "sync": "/bettereditor essentials messages-cs editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_cs.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_cs.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-da",
+      "parent": "essentialsx",
+      "fileSlug": "messages-da",
+      "fileLabel": "Messages \u00b7 da",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 da",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_da.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-da editor",
+        "sync": "/bettereditor essentials messages-da editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_da.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_da.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-de",
+      "parent": "essentialsx",
+      "fileSlug": "messages-de",
+      "fileLabel": "Messages \u00b7 de",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 de",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_de.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-de editor",
+        "sync": "/bettereditor essentials messages-de editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_de.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_de.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-el",
+      "parent": "essentialsx",
+      "fileSlug": "messages-el",
+      "fileLabel": "Messages \u00b7 el",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 el",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_el.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-el editor",
+        "sync": "/bettereditor essentials messages-el editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_el.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_el.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-en",
+      "parent": "essentialsx",
+      "fileSlug": "messages-en",
+      "fileLabel": "Messages \u00b7 en",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 en",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_en.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-en editor",
+        "sync": "/bettereditor essentials messages-en editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_en.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_en.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-en-gb",
+      "parent": "essentialsx",
+      "fileSlug": "messages-en-gb",
+      "fileLabel": "Messages \u00b7 en_GB",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 en_GB",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_en_GB.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-en-gb editor",
+        "sync": "/bettereditor essentials messages-en-gb editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_en_GB.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_en_GB.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-es",
+      "parent": "essentialsx",
+      "fileSlug": "messages-es",
+      "fileLabel": "Messages \u00b7 es",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 es",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_es.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-es editor",
+        "sync": "/bettereditor essentials messages-es editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_es.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_es.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-et",
+      "parent": "essentialsx",
+      "fileSlug": "messages-et",
+      "fileLabel": "Messages \u00b7 et",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 et",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_et.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-et editor",
+        "sync": "/bettereditor essentials messages-et editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_et.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_et.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-eu",
+      "parent": "essentialsx",
+      "fileSlug": "messages-eu",
+      "fileLabel": "Messages \u00b7 eu",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 eu",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_eu.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-eu editor",
+        "sync": "/bettereditor essentials messages-eu editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_eu.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_eu.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-fi",
+      "parent": "essentialsx",
+      "fileSlug": "messages-fi",
+      "fileLabel": "Messages \u00b7 fi",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 fi",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_fi.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-fi editor",
+        "sync": "/bettereditor essentials messages-fi editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_fi.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_fi.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-fil-ph",
+      "parent": "essentialsx",
+      "fileSlug": "messages-fil-ph",
+      "fileLabel": "Messages \u00b7 fil_PH",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 fil_PH",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_fil_PH.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-fil-ph editor",
+        "sync": "/bettereditor essentials messages-fil-ph editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_fil_PH.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_fil_PH.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-fr",
+      "parent": "essentialsx",
+      "fileSlug": "messages-fr",
+      "fileLabel": "Messages \u00b7 fr",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 fr",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_fr.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-fr editor",
+        "sync": "/bettereditor essentials messages-fr editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_fr.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_fr.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-ga-ie",
+      "parent": "essentialsx",
+      "fileSlug": "messages-ga-ie",
+      "fileLabel": "Messages \u00b7 ga_IE",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 ga_IE",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_ga_IE.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-ga-ie editor",
+        "sync": "/bettereditor essentials messages-ga-ie editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_ga_IE.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_ga_IE.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-gv-im",
+      "parent": "essentialsx",
+      "fileSlug": "messages-gv-im",
+      "fileLabel": "Messages \u00b7 gv_IM",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 gv_IM",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_gv_IM.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-gv-im editor",
+        "sync": "/bettereditor essentials messages-gv-im editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_gv_IM.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_gv_IM.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-he",
+      "parent": "essentialsx",
+      "fileSlug": "messages-he",
+      "fileLabel": "Messages \u00b7 he",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 he",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_he.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-he editor",
+        "sync": "/bettereditor essentials messages-he editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_he.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_he.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-hi-in",
+      "parent": "essentialsx",
+      "fileSlug": "messages-hi-in",
+      "fileLabel": "Messages \u00b7 hi_IN",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 hi_IN",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_hi_IN.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-hi-in editor",
+        "sync": "/bettereditor essentials messages-hi-in editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_hi_IN.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_hi_IN.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-hr",
+      "parent": "essentialsx",
+      "fileSlug": "messages-hr",
+      "fileLabel": "Messages \u00b7 hr",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 hr",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_hr.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-hr editor",
+        "sync": "/bettereditor essentials messages-hr editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_hr.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_hr.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-hu",
+      "parent": "essentialsx",
+      "fileSlug": "messages-hu",
+      "fileLabel": "Messages \u00b7 hu",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 hu",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_hu.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-hu editor",
+        "sync": "/bettereditor essentials messages-hu editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_hu.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_hu.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-is-is",
+      "parent": "essentialsx",
+      "fileSlug": "messages-is-is",
+      "fileLabel": "Messages \u00b7 is_IS",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 is_IS",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_is_IS.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-is-is editor",
+        "sync": "/bettereditor essentials messages-is-is editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_is_IS.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_is_IS.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-it",
+      "parent": "essentialsx",
+      "fileSlug": "messages-it",
+      "fileLabel": "Messages \u00b7 it",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 it",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_it.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-it editor",
+        "sync": "/bettereditor essentials messages-it editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_it.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_it.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-ja",
+      "parent": "essentialsx",
+      "fileSlug": "messages-ja",
+      "fileLabel": "Messages \u00b7 ja",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 ja",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_ja.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-ja editor",
+        "sync": "/bettereditor essentials messages-ja editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_ja.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_ja.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-ko",
+      "parent": "essentialsx",
+      "fileSlug": "messages-ko",
+      "fileLabel": "Messages \u00b7 ko",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 ko",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_ko.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-ko editor",
+        "sync": "/bettereditor essentials messages-ko editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_ko.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_ko.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-lol-us",
+      "parent": "essentialsx",
+      "fileSlug": "messages-lol-us",
+      "fileLabel": "Messages \u00b7 lol_US",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 lol_US",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_lol_US.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-lol-us editor",
+        "sync": "/bettereditor essentials messages-lol-us editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_lol_US.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_lol_US.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-lt",
+      "parent": "essentialsx",
+      "fileSlug": "messages-lt",
+      "fileLabel": "Messages \u00b7 lt",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 lt",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_lt.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-lt editor",
+        "sync": "/bettereditor essentials messages-lt editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_lt.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_lt.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-lv-lv",
+      "parent": "essentialsx",
+      "fileSlug": "messages-lv-lv",
+      "fileLabel": "Messages \u00b7 lv_LV",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 lv_LV",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_lv_LV.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-lv-lv editor",
+        "sync": "/bettereditor essentials messages-lv-lv editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_lv_LV.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_lv_LV.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-mn-mn",
+      "parent": "essentialsx",
+      "fileSlug": "messages-mn-mn",
+      "fileLabel": "Messages \u00b7 mn_MN",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 mn_MN",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_mn_MN.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-mn-mn editor",
+        "sync": "/bettereditor essentials messages-mn-mn editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_mn_MN.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_mn_MN.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-nl",
+      "parent": "essentialsx",
+      "fileSlug": "messages-nl",
+      "fileLabel": "Messages \u00b7 nl",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 nl",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_nl.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-nl editor",
+        "sync": "/bettereditor essentials messages-nl editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_nl.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_nl.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-no",
+      "parent": "essentialsx",
+      "fileSlug": "messages-no",
+      "fileLabel": "Messages \u00b7 no",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 no",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_no.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-no editor",
+        "sync": "/bettereditor essentials messages-no editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_no.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_no.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-pl",
+      "parent": "essentialsx",
+      "fileSlug": "messages-pl",
+      "fileLabel": "Messages \u00b7 pl",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 pl",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_pl.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-pl editor",
+        "sync": "/bettereditor essentials messages-pl editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_pl.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_pl.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-pt",
+      "parent": "essentialsx",
+      "fileSlug": "messages-pt",
+      "fileLabel": "Messages \u00b7 pt",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 pt",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_pt.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-pt editor",
+        "sync": "/bettereditor essentials messages-pt editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_pt.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_pt.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-pt-br",
+      "parent": "essentialsx",
+      "fileSlug": "messages-pt-br",
+      "fileLabel": "Messages \u00b7 pt_BR",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 pt_BR",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_pt_BR.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-pt-br editor",
+        "sync": "/bettereditor essentials messages-pt-br editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_pt_BR.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_pt_BR.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-ro",
+      "parent": "essentialsx",
+      "fileSlug": "messages-ro",
+      "fileLabel": "Messages \u00b7 ro",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 ro",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_ro.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-ro editor",
+        "sync": "/bettereditor essentials messages-ro editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_ro.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_ro.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-ru",
+      "parent": "essentialsx",
+      "fileSlug": "messages-ru",
+      "fileLabel": "Messages \u00b7 ru",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 ru",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_ru.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-ru editor",
+        "sync": "/bettereditor essentials messages-ru editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_ru.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_ru.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-si-lk",
+      "parent": "essentialsx",
+      "fileSlug": "messages-si-lk",
+      "fileLabel": "Messages \u00b7 si_LK",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 si_LK",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_si_LK.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-si-lk editor",
+        "sync": "/bettereditor essentials messages-si-lk editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_si_LK.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_si_LK.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-sk",
+      "parent": "essentialsx",
+      "fileSlug": "messages-sk",
+      "fileLabel": "Messages \u00b7 sk",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 sk",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_sk.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-sk editor",
+        "sync": "/bettereditor essentials messages-sk editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_sk.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_sk.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-sr",
+      "parent": "essentialsx",
+      "fileSlug": "messages-sr",
+      "fileLabel": "Messages \u00b7 sr",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 sr",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_sr.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-sr editor",
+        "sync": "/bettereditor essentials messages-sr editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_sr.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_sr.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-sr-cs",
+      "parent": "essentialsx",
+      "fileSlug": "messages-sr-cs",
+      "fileLabel": "Messages \u00b7 sr_CS",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 sr_CS",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_sr_CS.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-sr-cs editor",
+        "sync": "/bettereditor essentials messages-sr-cs editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_sr_CS.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_sr_CS.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-sv",
+      "parent": "essentialsx",
+      "fileSlug": "messages-sv",
+      "fileLabel": "Messages \u00b7 sv",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 sv",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_sv.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-sv editor",
+        "sync": "/bettereditor essentials messages-sv editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_sv.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_sv.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-th",
+      "parent": "essentialsx",
+      "fileSlug": "messages-th",
+      "fileLabel": "Messages \u00b7 th",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 th",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_th.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-th editor",
+        "sync": "/bettereditor essentials messages-th editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_th.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_th.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-tr",
+      "parent": "essentialsx",
+      "fileSlug": "messages-tr",
+      "fileLabel": "Messages \u00b7 tr",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 tr",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_tr.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-tr editor",
+        "sync": "/bettereditor essentials messages-tr editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_tr.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_tr.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-uk",
+      "parent": "essentialsx",
+      "fileSlug": "messages-uk",
+      "fileLabel": "Messages \u00b7 uk",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 uk",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_uk.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-uk editor",
+        "sync": "/bettereditor essentials messages-uk editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_uk.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_uk.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-vi",
+      "parent": "essentialsx",
+      "fileSlug": "messages-vi",
+      "fileLabel": "Messages \u00b7 vi",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 vi",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_vi.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-vi editor",
+        "sync": "/bettereditor essentials messages-vi editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_vi.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_vi.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-zh",
+      "parent": "essentialsx",
+      "fileSlug": "messages-zh",
+      "fileLabel": "Messages \u00b7 zh",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 zh",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_zh.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-zh editor",
+        "sync": "/bettereditor essentials messages-zh editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_zh.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_zh.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-zh-hk",
+      "parent": "essentialsx",
+      "fileSlug": "messages-zh-hk",
+      "fileLabel": "Messages \u00b7 zh_HK",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 zh_HK",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_zh_HK.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-zh-hk editor",
+        "sync": "/bettereditor essentials messages-zh-hk editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_zh_HK.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_zh_HK.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "essentialsx-messages-zh-tw",
+      "parent": "essentialsx",
+      "fileSlug": "messages-zh-tw",
+      "fileLabel": "Messages \u00b7 zh_TW",
+      "category": "Messages",
+      "format": "properties",
+      "name": "EssentialsX \u00b7 Messages \u00b7 zh_TW",
+      "description": "Override translated messages using key=value entries. Missing keys fall back to the configured server locale, then English.",
+      "targetPlugin": "Essentials",
+      "configFile": "messages/messages_zh_TW.properties",
+      "permission": "bettereditor.essentials",
+      "commands": {
+        "open": "/bettereditor essentials messages-zh-tw editor",
+        "sync": "/bettereditor essentials messages-zh-tw editorsync {token}"
+      },
+      "defaultProfile": "2.22.0-r1",
+      "profiles": [
+        {
+          "schemaVersion": "2.22.0-r1",
+          "targetVersions": [
+            "2.22.0"
+          ],
+          "yamlVersion": "1.1",
+          "defaultsFile": "editors/essentialsx/files/messages_zh_TW.properties",
+          "includeComments": false,
+          "activation": {
+            "kind": "suggest-command",
+            "command": "/essentials reload",
+            "restartRequiredPaths": []
+          },
+          "source": {
+            "commit": "100f575293afff1c2bc8e1468ce1cffc153319fc",
+            "configPath": "Essentials/src/main/resources/messages_zh_TW.properties",
+            "configSha256": "5af61fb0d9f98fd6b134b7045353cfc2a5bb8b07d0fca5e6f5ec295f49328a4d",
+            "defaultsKind": "empty-overrides"
+          }
+        }
+      ]
     }
   ]
 }

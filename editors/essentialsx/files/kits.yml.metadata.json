@@ -1,0 +1,31 @@
+{
+  "[\"kits\"]": {
+    "title": "Kits",
+    "description": "Create named kits with a cooldown and a list of items or commands. Kit names should be lowercase.",
+    "properties": {},
+    "x-editor": {"collection": "map"},
+    "additionalProperties": {
+      "type": "object",
+      "default": {
+        "delay": 0,
+        "items": []
+      },
+      "properties": {
+        "delay": {
+          "type": "number",
+          "title": "Cooldown (seconds)",
+          "description": "Use -1 for a kit that can only be claimed once."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Items and commands",
+          "description": "Use item quantity followed by optional metadata, or /command with {USERNAME}."
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

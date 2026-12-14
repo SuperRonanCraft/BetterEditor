@@ -73,17 +73,19 @@ public final class BetterEditorPlugin extends JavaPlugin {
     }
     private void upload(CommandSender sender,JsonObject editor,JsonObject profile,Plugin target) throws Exception {
         final UUID player=sender instanceof Player?((Player)sender).getUniqueId():null;
-        String content=new String(EditorFiles.read(target.getDataFolder().toPath().resolve("config.yml")),StandardCharsets.UTF_8);
-        ConfigDocument.check(content,profile.getAsJsonObject("schema"));
+        String filename=editor.get("configFile").getAsString();
+        Path file=CatalogFile.resolve(target.getDataFolder().toPath(),filename);
+        String content=java.nio.file.Files.exists(file)?new String(EditorFiles.read(file),StandardCharsets.UTF_8):profile.get("defaults").getAsString();
+        CatalogFile.validate(editor,profile,content);
         EditorSchema schema=new EditorSchema(profile.getAsJsonObject("schema").toString());
-        JsonObject body=new JsonObject();body.addProperty("protocol",4);body.addProperty("plugin",schema.id());body.addProperty("schemaVersion",schema.schemaVersion());body.addProperty("version",target.getDescription().getVersion());body.addProperty("configFile","config.yml");body.addProperty("content",content);
+        JsonObject body=new JsonObject();body.addProperty("protocol",4);body.addProperty("plugin",schema.id());body.addProperty("schemaVersion",schema.schemaVersion());body.addProperty("version",target.getDescription().getVersion());body.addProperty("configFile",filename);body.addProperty("content",content);
         JsonArray worlds=new JsonArray();for(World world:getServer().getWorlds())worlds.add(new JsonPrimitive(world.getName()));body.add("worlds",worlds);
-        sender.sendMessage("Uploading config.yml to a temporary private editor session…");
+        sender.sendMessage("Uploading "+filename+" to a temporary private editor session…");
         worker.execute(()->{
             try {
                 JsonObject response=new EditorHttp(website,schema.id(),schema.schemaVersion()).request("POST","/api/editor/tokens",body,null);
                 String token=response.get("token").getAsString(); if(!token.matches("[A-Za-z0-9_-]{8}"))throw new IOException("Invalid editor response");
-                String url=website+"/plugins/bettereditor/editor/"+editor.get("slug").getAsString()+"?token="+token;
+                String url=website+CatalogFile.href(editor)+"token="+token;
                 main(()->{CommandSender who=recipient(player);if(who==null||!allowed(who,editor))return;
                     who.sendMessage("Private editor link expires in 24 hours. Save online, then run the sync command. Do not share the link.");
                     if(who instanceof Player){TextComponent link=new TextComponent("Open "+editor.get("name").getAsString()+" editor");link.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL,url));((Player)who).spigot().sendMessage(link);}else who.sendMessage(url);
@@ -91,22 +93,21 @@ public final class BetterEditorPlugin extends JavaPlugin {
             } catch(Exception error){message(player,"Editor upload failed ("+error.getClass().getSimpleName()+"). Check website availability.");}
         });
     }
-    private void redeem(CommandSender sender,JsonObject editor,JsonObject profile,Plugin target,String token) {
+    private void redeem(CommandSender sender,JsonObject editor,JsonObject profile,Plugin target,String token) throws Exception {
+        final Path file=CatalogFile.resolve(target.getDataFolder().toPath(),editor.get("configFile").getAsString());
         if(!applying.compareAndSet(false,true)){sender.sendMessage("An editor apply is already in progress.");return;}
         final UUID player=sender instanceof Player?((Player)sender).getUniqueId():null;
         final String version=target.getDescription().getVersion();
-        final Path file=target.getDataFolder().toPath().resolve("config.yml");
         final JsonObject definition=profile.getAsJsonObject("schema");
         final EditorSchema schema=new EditorSchema(definition.toString());
         sender.sendMessage("Downloading saved configuration…");
         worker.execute(()->{
             try {
                 JsonObject response=new EditorHttp(website,schema.id(),schema.schemaVersion()).request("GET","/api/editor/sync",null,token);
-                if(!response.get("configFile").getAsString().equals("config.yml") || !response.get("schemaVersion").getAsString().equals(schema.schemaVersion()))throw new IOException("Target mismatch");
+                if(!response.get("configFile").getAsString().equals(editor.get("configFile").getAsString()) || !response.get("schemaVersion").getAsString().equals(schema.schemaVersion()))throw new IOException("Target mismatch");
                 String original=response.get("original").getAsString(), edited=response.get("content").getAsString();
-                Node before=ConfigDocument.parse(original), after=ConfigDocument.parse(edited);
-                ConfigDocument.check(edited,definition);
-                if(!ConfigDocument.unknown(before,definition).equals(ConfigDocument.unknown(after,definition)))throw new IOException("Unknown settings were modified");
+                Node before=CatalogFile.validate(editor,profile,original), after=CatalogFile.validate(editor,profile,edited);
+                if(before!=null && !ConfigDocument.unknown(before,definition).equals(ConfigDocument.unknown(after,definition)))throw new IOException("Unknown settings were modified");
                 long expires=response.get("expiresAt").getAsLong();
                 main(()->{
                     try {
@@ -114,9 +115,10 @@ public final class BetterEditorPlugin extends JavaPlugin {
                         if(who==null || !allowed(who,editor) || System.currentTimeMillis()>=expires)throw new IOException("Apply permission or token expired");
                         Plugin current=target(editor);
                         if(current!=target || !version.equals(current.getDescription().getVersion()))throw new IOException("Target changed");
+                        CatalogFile.resolve(current.getDataFolder().toPath(),editor.get("configFile").getAsString());
                         Path[] backups=TargetConfigFiles.save(file,getDataFolder().toPath().resolve("backups").resolve(editor.get("slug").getAsString()),edited.getBytes(StandardCharsets.UTF_8));
-                        who.sendMessage("Configuration saved. Backups: "+backups[0]+" and "+backups[1]);
-                        suggest(who,profile,after,backups[0]);
+                        who.sendMessage(backups.length==0?"Configuration created. No previous file existed to back up.":"Configuration saved. Backups: "+backups[0]+" and "+backups[1]);
+                        suggest(who,profile,after,backups.length==0?null:backups[0]);
                     } catch(Exception error){message(player,"Apply failed ("+error.getClass().getSimpleName()+"). Any completed backups were retained. Save online again for a new command.");}
                     finally{applying.set(false);}
                 });
@@ -126,8 +128,10 @@ public final class BetterEditorPlugin extends JavaPlugin {
     private void suggest(CommandSender sender,JsonObject profile,Node edited,Path backup) {
         JsonObject activation=profile.getAsJsonObject("activation");boolean restart=activation.get("kind").getAsString().equals("restart-required");
         try {
+            if(edited!=null && backup!=null && activation.getAsJsonArray("restartRequiredPaths").size()>0) {
             Node previous=ConfigDocument.parse(new String(EditorFiles.read(backup),StandardCharsets.UTF_8));
             for(JsonElement path:activation.getAsJsonArray("restartRequiredPaths")) if(!ConfigDocument.canonical(ConfigDocument.at(previous,path.getAsJsonArray())).equals(ConfigDocument.canonical(ConfigDocument.at(edited,path.getAsJsonArray()))))restart=true;
+            }
         }catch(Exception ignored){restart=true;}
         if(restart){sender.sendMessage("Restart the server yourself to activate these changes.");return;}
         String reload=activation.get("command").getAsString(); sender.sendMessage("To activate changes, run "+reload+" yourself. BetterEditor has not reloaded the plugin.");

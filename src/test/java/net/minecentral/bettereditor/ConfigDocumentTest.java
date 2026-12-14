@@ -7,6 +7,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import org.yaml.snakeyaml.nodes.Node;
 public class ConfigDocumentTest {
+    @Test public void singleLetterCoordinatesAreStringsAsOnTheServer() {
+        JsonObject schema=new JsonParser().parse("{\"type\":\"object\",\"properties\":{\"y\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"flag\":{\"type\":\"boolean\"}}}").getAsJsonObject();
+        ConfigDocument.check("y: 70\nname: n\nflag: yes\n",schema);
+    }
     @Test public void rejectsDuplicateKeysAliasesAndObjectTags() {
         for(String text:Arrays.asList("a: 1\na: 2\n", "a: &x 1\nb: *x\n", "a: !!java.lang.String test\n", "a: 1\n---\nb: 2\n")) {
             try {ConfigDocument.parse(text);fail("Accepted unsupported YAML");}catch(RuntimeException expected) { }
@@ -25,8 +29,7 @@ public class ConfigDocumentTest {
             JsonObject catalog=new JsonParser().parse(new InputStreamReader(in,StandardCharsets.UTF_8)).getAsJsonObject();
             for(JsonElement editor:catalog.getAsJsonArray("editors")) for(JsonElement version:editor.getAsJsonObject().getAsJsonArray("profiles")) {
                 JsonObject profile=version.getAsJsonObject();String defaults=profile.get("defaults").getAsString();
-                ConfigDocument.parse(defaults);
-                ConfigDocument.check(defaults,profile.getAsJsonObject("schema"));
+                CatalogFile.validate(editor.getAsJsonObject(),profile,defaults);
             }
         }
     }

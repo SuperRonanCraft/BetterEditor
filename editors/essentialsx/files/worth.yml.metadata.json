@@ -1,0 +1,16 @@
+{
+  "[\"worth\"]": {
+    "title": "Item prices",
+    "description": "Prices used when selling items. Remove an item or use -1 to disable selling. Nested mappings can specify legacy data values.",
+    "properties": {},
+    "x-editor": {"collection": "map"},
+    "additionalProperties": {
+      "type": [
+        "number",
+        "object"
+      ],
+      "x-yamlFallback": true,
+      "default": 0
+    }
+  }
+}

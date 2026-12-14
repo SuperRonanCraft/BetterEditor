@@ -46,3 +46,10 @@ test('current EssentialsX profile has complete authored help and typed empty col
   assert.equal(current.schema.properties['command-costs'].additionalProperties.type, 'number');
   assert.ok(editor.profiles.some(p => p.schemaVersion === '2.22.0-r1'), 'Existing sessions remain supported');
 });
+
+test('YAML 1.1 booleans match SnakeYAML without consuming y/n names', () => {
+  const schema = generateSchema('y: 70\nname: n\nflag: yes\n');
+  assert.equal(schema.properties.y.type, 'number');
+  assert.equal(schema.properties.name.type, 'string');
+  assert.equal(schema.properties.flag.type, 'boolean');
+});

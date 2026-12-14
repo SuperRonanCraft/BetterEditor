@@ -5,7 +5,7 @@ description: Schema-driven Minecentral editors for installed plugins.
 commands:
   bettereditor:
     description: Open a supported plugin editor or apply a saved configuration.
-    usage: /bettereditor <target> editor | editorsync <token>
+    usage: /bettereditor <target> [file] editor | editorsync <token>
 permissions:
   bettereditor.*:
     description: Access all configured BetterEditor targets.

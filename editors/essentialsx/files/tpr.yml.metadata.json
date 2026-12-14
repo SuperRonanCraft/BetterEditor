@@ -1,0 +1,116 @@
+{
+  "[\"default-location\"]": {
+    "title": "Default teleport location",
+    "description": "The named random teleport location to use. {world} selects the current world."
+  },
+  "[\"excluded-biomes\"]": {
+    "title": "Excluded biomes",
+    "description": "Random teleport destinations in these biomes are rejected.",
+    "items": {
+      "type": "string"
+    }
+  },
+  "[]": {
+    "properties": {
+      "default-location": {
+        "type": "string",
+        "title": "Default teleport location",
+        "description": "The named random teleport location to use. {world} selects the current world."
+      },
+      "excluded-biomes": {
+        "type": "array",
+        "title": "Excluded biomes",
+        "description": "Random teleport destinations in these biomes are rejected.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "per-location-permission": {
+        "type": "boolean",
+        "title": "Per-location permission",
+        "description": "Require the location-specific permission for random teleport destinations."
+      },
+      "find-attempts": {
+        "type": "integer",
+        "title": "Find attempts",
+        "description": "Maximum attempts to find a safe random teleport destination."
+      },
+      "cache-threshold": {
+        "type": "integer",
+        "title": "Cache threshold",
+        "description": "Number of random teleport destinations to keep ready."
+      },
+      "locations": {
+        "type": "object",
+        "title": "Teleport locations",
+        "description": "Named destinations saved by /settpr. Adjust the range or center of each location.",
+        "x-editor": {
+          "collection": "map"
+        },
+        "additionalProperties": {
+          "type": "object",
+          "default": {
+            "min-range": 0,
+            "max-range": 1000
+          },
+          "properties": {
+            "center": {
+              "type": "object",
+              "title": "Center",
+              "description": "World and coordinates for this location. Use /settpr in-game to establish the correct world identifier.",
+              "properties": {
+                "world": {
+                  "type": "string",
+                  "title": "world",
+                  "description": "World UUID or identifier saved by EssentialsX."
+                },
+                "world-name": {
+                  "type": "string",
+                  "title": "world-name",
+                  "description": "Human-readable world name."
+                },
+                "x": {
+                  "type": "number",
+                  "title": "x",
+                  "description": "Center coordinate or viewing angle."
+                },
+                "y": {
+                  "type": "number",
+                  "title": "y",
+                  "description": "Center coordinate or viewing angle."
+                },
+                "z": {
+                  "type": "number",
+                  "title": "z",
+                  "description": "Center coordinate or viewing angle."
+                },
+                "yaw": {
+                  "type": "number",
+                  "title": "yaw",
+                  "description": "Center coordinate or viewing angle."
+                },
+                "pitch": {
+                  "type": "number",
+                  "title": "pitch",
+                  "description": "Center coordinate or viewing angle."
+                }
+              },
+              "additionalProperties": true
+            },
+            "min-range": {
+              "type": "number",
+              "title": "Minimum range",
+              "description": "Minimum distance from the center."
+            },
+            "max-range": {
+              "type": "number",
+              "title": "Maximum range",
+              "description": "Maximum distance from the center."
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

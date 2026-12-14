@@ -4,7 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { resolve, relative } from 'node:path';
 import { parseDocument, isMap, isSeq, isScalar } from 'yaml';
 export function generateSchema(text, yamlVersion = '1.1', overrides = {}, includeComments = true) {
-  const doc = parseDocument(text, { version: yamlVersion, uniqueKeys: true });
+  const doc = parseDocument(text, { version: yamlVersion, uniqueKeys: true,
+    // Match SnakeYAML: bare y/n remain strings (notably location coordinates).
+    customTags: yamlVersion === '1.1' ? tags => tags.map(tag => tag.tag === 'tag:yaml.org,2002:bool'
+      ? { ...tag, test: tag.test.test('true') ? /^(?:yes|Yes|YES|true|True|TRUE|on|On|ON)$/ : /^(?:no|No|NO|false|False|FALSE|off|Off|OFF)$/ } : tag) : undefined });
   if (doc.errors.length || doc.warnings.length) throw new Error('Invalid defaults: ' + [...doc.errors, ...doc.warnings].join('; '));
   doc.toJS({ maxAliasCount: 0 });
   function schema(node, path = []) {
@@ -50,7 +53,7 @@ export async function build(root) {
         if (relative(root, metadataPath).startsWith('..')) throw new Error('Metadata must be inside the project');
         metadata = { ...metadata, ...JSON.parse(await readFile(metadataPath, 'utf8')) };
       }
-      profile.schema = generateSchema(profile.defaults, profile.yamlVersion, metadata, profile.includeComments ?? true);
+      profile.schema = editor.format && editor.format !== 'yaml' ? { type: 'string', title: editor.fileLabel, description: editor.description, default: profile.defaults } : generateSchema(profile.defaults, profile.yamlVersion, metadata, profile.includeComments ?? true);
       profile.schema['x-bettersync'] = { format: 1, plugin: editor.id, schemaVersion: profile.schemaVersion, displayName: editor.name };
       delete profile.defaultsFile; delete profile.overrides; delete profile.metadataFile; delete profile.includeComments;
     }
