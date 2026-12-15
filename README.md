@@ -13,7 +13,7 @@ npm run build
 ./mvnw verify
 ```
 
-The companion currently uses the unpublished BetterSync `2.1.0-SNAPSHOT` integration. For this development workspace, build/install `/config/BetterSync` first with `./mvnw install`. Publish an immutable BetterSync release and update the dependency before publishing BetterEditor. This development dependency is not available from a public repository yet.
+The companion currently uses the unpublished BetterSync `2.1.0-SNAPSHOT` integration. For this development workspace, build/install `/config/BetterSync` first with `./mvnw install`. CI builds BetterSync from the immutable commit pinned in the workflow. This development dependency is not available from a public repository yet.
 
 Output: `target/BetterEditor-0.1.0-SNAPSHOT.jar`. Tests/builds do not constitute live Minecraft compatibility testing.
 
@@ -31,7 +31,7 @@ Apply overwrites the current file without checking for intervening edits. It fir
 
 Edit `editors/catalog.json`, add pinned default YAML and its upstream attribution/license, then build. An editor's profiles define explicit supported target versions, schema version, YAML dialect, defaults source and activation blueprint. Optional `overrides` are keyed by JSON-encoded path arrays and supplement generated metadata. Blank/ambiguous fields use YAML fallback; existing controls are generic.
 
-The build produces one `dist/bettereditor.editors.json` asset. The release workflow generates/tests and attaches it. Minecentral registers this repository once and discovers all included editors when rebuilt. Existing single-plugin editors are unaffected. Never change an existing schema revision's meaning; increment the revision and retain profiles required by supported companion releases.
+The build produces one `dist/bettereditor.editors.json` asset. The release workflow tests and packages this catalog alongside the shaded JAR. Minecentral registers this repository once and discovers all included editors when rebuilt. Existing single-plugin editors are unaffected. Never change an existing schema revision's meaning; increment the revision and retain profiles required by supported companion releases.
 
 The companion supports catalog-owned YAML 1.1 files, text pages and UTF-8 properties overrides. File entries use `parent`, `fileSlug`, `fileLabel` and `category` metadata to share one plugin page with seamless file switching. Each file has its own identity, commands, revisions and community configs. Adding a compatible target or file requires catalog/defaults changes only. The generic companion discovers installed target plugins at command time.
 
@@ -46,7 +46,7 @@ pnpm editor:catalogs:check
 
 Pages: `/plugins/bettereditor/editor` and `/plugins/bettereditor/editor/essentialsx`.
 
-Repository: https://github.com/SuperRonanCraft/BetterEditor. Catalog releases are published independently of the companion JAR. Before production use, install a compatible BetterEditor build, rebuild/deploy Minecentral with the matching catalog, and complete live server round-trip testing.
+Repository: https://github.com/SuperRonanCraft/BetterEditor. On main, set the project version in pom.xml to a new X.Y.Z and push to publish both assets together as vX.Y.Z. The plugin descriptor inherits the Maven version. Snapshot and existing versions build without publishing. Use Run workflow on main to retry a failed build. Avoid publishing empty releases manually because MineCentral imports the JAR on publication. Before production use, install a compatible BetterEditor build, rebuild/deploy Minecentral with the matching catalog, and complete live server round-trip testing.
 
 - [Specification](docs/wayfinder/assets/first-release-specification.md)
 - [Planning map](docs/wayfinder/issues/00-bettereditor-map.md)

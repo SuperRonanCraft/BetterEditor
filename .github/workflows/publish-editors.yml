@@ -1,22 +1,75 @@
-name: Publish editor catalog
+name: Release BetterEditor
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: write
+concurrency:
+  group: bettereditor-release
+  cancel-in-progress: false
+
 jobs:
-  catalog:
+  release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Maven version and existing releases
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("pom.xml").findtext("{*}version"))')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-SNAPSHOT)?$ ]] || exit 1
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$version" == *-SNAPSHOT ]]; then
+            echo "Development build only"
+          else
+            tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+            if grep -Fxq "v$version" <<< "$tags"; then
+              echo "Already released v$version"
+            else
+              echo "publish=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - run: gh release upload "$RELEASE_TAG" dist/bettereditor.editors.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/checkout@v4
+        with:
+          repository: RonanPlugins/BetterSync
+          ref: 9f79086ba2e5fdd2b810c27d993fc6164031d772
+          path: .better-sync
+          persist-credentials: false
+      - name: Build pinned BetterSync dependency
+        run: ./mvnw -B -f .better-sync/pom.xml clean install
+      - name: Test and build catalog and plugin
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          npm ci
+          npm test
+          npm run build
+          ./mvnw -B clean verify
+          jar="target/BetterEditor-$VERSION.jar"
+          test "$(stat -c%s "$jar")" -le 10000000
+          unzip -p "$jar" plugin.yml | grep -Fx "version: $VERSION"
+          unzip -p "$jar" META-INF/bettereditor.editors.json | cmp - dist/bettereditor.editors.json
+      - name: Publish both assets together
+        if: steps.version.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" "target/BetterEditor-$VERSION.jar" dist/bettereditor.editors.json \
+            --target "$GITHUB_SHA" --title "BetterEditor $VERSION" --generate-notes --latest
